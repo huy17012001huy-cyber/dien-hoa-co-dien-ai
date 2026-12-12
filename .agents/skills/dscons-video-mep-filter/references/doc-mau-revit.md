@@ -36,6 +36,8 @@ tiên có giá trị thắng):
 3. Vật liệu chính của phần tử: màu shading, hoặc màu render appearance khi vật liệu bật dùng appearance.
 4. Không có gì: xám `#A0A0A0`.
 
+Riêng phụ kiện ống và van trong mô hình chính: nếu có filter riêng khớp phần tử với tên chứa FIT, FITTING, ACC, ACCESSORY, VALVE, PHU KIEN hoặc VAN, ưu tiên màu filter đó hơn màu filter hệ ống. Không tự suy ra từ tên hệ hay tô theo ống nối. Với tên filter khác, kiểm tra và đặt tên có dấu hiệu nhận biết trước khi xuất; phần tử ẩn vẫn ẩn.
+
 Hạng mục view để xám mà người dùng muốn màu khác trong phim (ví dụ ống luồn dây không có filter → trắng sữa
 `#F4F0E6`): ghi theo tên category vào `mep-video.json` `"video_colours": {"Conduits": "#F4F0E6", "Conduit Fittings": "#F4F0E6"}`.
 Màu này thắng cả 4 bước trên, chỉ đổi phim, không đổi model; phần tử bị filter ẩn vẫn ẩn.

@@ -16,7 +16,7 @@
 Writes scene/model-color.glb: per group an opaque and a transparent node; attributes POSITION, COLOR_0 (RGBA),
 _GROW (order 0..1 within the group, s 0..1 along the element); primitive 0 triangles, primitive 1 edge lines.
 """
-import heapq, json, os, struct, sys
+import heapq, json, os, re, struct, sys, unicodedata
 from collections import defaultdict, deque
 import numpy as np
 
@@ -85,10 +85,28 @@ def from_resolved(r):
     return r.get('color') or DEFAULT, r.get('transparency') or 0, why
 
 
+def fitting_filter(e, filters):
+    if category_name(e) not in ('Pipe Fittings', 'Pipe Accessories'):
+        return None
+    for i in e.get('filters', []):
+        f = filters[i]
+        name = unicodedata.normalize('NFKD', f.get('name') or '').encode('ascii', 'ignore').decode().lower()
+        words = set(re.findall(r'[a-z]+', name))
+        if words & {'fit', 'fitting', 'fittings', 'acc', 'accessory', 'accessories', 'valve', 'valves'} or ('phu' in words and 'kien' in words) or 'van' in words:
+            override = f.get('overrides') or {}
+            candidate = override.get('surface_foreground_color')
+            if f.get('visible', True) and candidate and override.get('surface_foreground_visible', True):
+                return candidate, 'filter ' + f['name']
+    return None
+
+
 def resolve_host(e, filters, catov, materials):
     r = e.get('resolved')
     if r:   # the readback already applied the view's rules (filters in their applied order, overrides, material)
         colour, transparency, src = from_resolved(r)
+        preferred = fitting_filter(e, filters) if colour is not None else None
+        if preferred:
+            colour, src = preferred
         if colour is not None and category_name(e) in VIDEO_COLOURS:
             return VIDEO_COLOURS[category_name(e)], transparency, 'mep-video.json'
         return colour, transparency, src
@@ -112,6 +130,9 @@ def resolve_host(e, filters, catov, materials):
         colour, mt = material_colour(materials.get(str(mid)))
         src = 'material ' + (materials.get(str(mid)) or {}).get('name', '-') if colour else 'default'
         transparency = transparency if transparency is not None else mt
+    preferred = fitting_filter(e, filters)
+    if preferred:
+        colour, src = preferred
     if category_name(e) in VIDEO_COLOURS:
         return VIDEO_COLOURS[category_name(e)], transparency or 0, 'mep-video.json'
     return colour or DEFAULT, transparency or 0, src

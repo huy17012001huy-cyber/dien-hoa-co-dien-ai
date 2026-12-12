@@ -101,6 +101,17 @@ FILTERS = [{'name': 'CHW', 'visible': True, 'overrides': {'surface_foreground_co
 
 
 class ResolveHost(unittest.TestCase):
+    def test_fittings_and_valves_use_their_own_filter(self):
+        for system in ('DSC_F_FFS', 'DSC_P_S_CW', 'DSC_M_P_CHWS'):
+            for category in ('Pipe Fittings', 'Pipe Accessories'):
+                filters = [dict(name=system, visible=True, overrides={'surface_foreground_color': '#ff0000'}),
+                           dict(name='DSC_P_FIT+ACC', visible=True, overrides={'surface_foreground_color': '#c0c0c0'})]
+                e = dict(category=category, filters=[0, 1], materials=[],
+                         resolved=dict(hidden=False, color='#ff0000', source='filter'))
+                self.assertEqual(bsc.resolve_host(e, filters, {}, {})[0], '#c0c0c0')
+                self.assertIsNone(bsc.resolve_host(dict(e, resolved={'hidden': True}), filters, {}, {})[0])
+                self.assertEqual(bsc.resolve_host(dict(e, category='Pipes'), filters, {}, {})[0], '#ff0000')
+
     def test_resolved_colour_wins_over_the_filters(self):
         e = {'id': 1, 'category': 'Pipes', 'filters': [0], 'materials': [],
              'resolved': {'hidden': False, 'color': '#112233', 'transparency': 40, 'source': 'filter', 'source_name': 'X'}}
