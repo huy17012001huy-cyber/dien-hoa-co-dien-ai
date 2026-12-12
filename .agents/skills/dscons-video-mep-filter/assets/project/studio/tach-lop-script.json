@@ -1,0 +1,250 @@
+{
+  "voice": "Hải Đăng",
+  "gap": 0.9,
+  "tail": 1.6,
+  "end_hold": 4.0,
+  "timeline": "video/tl9-timeline.js",
+  "sections": [
+    {
+      "id": "open",
+      "lead": 1.6,
+      "min": 10,
+      "lines": [
+        [
+          "Một tầng nhà thật, năm hệ Cơ Điện.",
+          "Một tầng nhà thật, 5 hệ Cơ Điện."
+        ],
+        [
+          "Chín ngày thi công, từng lớp một trong Revit.",
+          "9 ngày thi công, từng lớp một trong Revit."
+        ]
+      ]
+    },
+    {
+      "id": "d1",
+      "day": 1,
+      "lead": 2.0,
+      "min": 15,
+      "lines": [
+        [
+          "Ngày một, khởi công: nhận mặt bằng, bắt đầu với hệ ống gió.",
+          "Ngày 1, khởi công: nhận mặt bằng, bắt đầu hệ ống gió."
+        ],
+        [
+          "Lớp ống gió mọc dần theo đúng đường nối trong Revit.",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "d2",
+      "day": 2,
+      "lead": 1.2,
+      "min": 28,
+      "lines": [
+        [
+          "Ngày hai: hoàn thiện hệ ống gió. Gió cấp, gió hồi, gió tươi, gió thải.",
+          "Ngày 2: hoàn thiện hệ ống gió. Gió cấp, gió hồi, gió tươi, gió thải."
+        ],
+        [
+          "Đi vào hành lang: ống gió chính chạy dọc trần, rẽ nhánh vào từng phòng.",
+          null,
+          14.6
+        ],
+        [
+          "Trong phòng, ống gió mềm nối miệng gió, đúng màu filter như khi bạn mở Revit.",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "d3",
+      "day": 3,
+      "practice": true,
+      "lead": 1.2,
+      "min": 13,
+      "lines": [
+        [
+          "Ngày ba, kiểm tra: rà lại toàn bộ hệ ống gió của tầng.",
+          "Ngày 3, kiểm tra: rà lại toàn bộ hệ ống gió của tầng."
+        ],
+        [
+          "Kết quả: một hệ ống gió hoàn chỉnh, như bạn đang thấy.",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "d4",
+      "day": 4,
+      "lead": 2.0,
+      "min": 42,
+      "lines": [
+        [
+          "Ngày bốn: nước lạnh chiller. Đi ống cấp, ống hồi và ống nước ngưng, nối vào từng FCU.",
+          "Ngày 4: nước lạnh chiller. Đi ống cấp, ống hồi và ống nước ngưng, nối vào từng FCU."
+        ],
+        [
+          "Đặt van, bọc bảo ôn.",
+          null
+        ],
+        [
+          "Vào trong phòng: FCU treo trần. Nước cấp chảy vào FCU, nước hồi và nước ngưng chảy ra.",
+          null,
+          28.6
+        ]
+      ]
+    },
+    {
+      "id": "d5",
+      "day": 5,
+      "practice": true,
+      "lead": 1.2,
+      "min": 13,
+      "lines": [
+        [
+          "Ngày năm, kiểm tra: đủ FCU, ống nước ngưng, van và bảo ôn cho cả tầng.",
+          "Ngày 5, kiểm tra: đủ FCU, ống nước ngưng, van và bảo ôn cho cả tầng."
+        ],
+        [
+          "Kết quả: hệ nước lạnh hoàn chỉnh.",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "d6",
+      "day": 6,
+      "lead": 2.0,
+      "min": 42,
+      "lines": [
+        [
+          "Ngày sáu: cấp thoát nước và thiết bị vệ sinh.",
+          "Ngày 6: cấp thoát nước và thiết bị vệ sinh."
+        ],
+        [
+          "Nhìn gần khu vệ sinh: ống cấp tới từng thiết bị và bình nóng lạnh.",
+          null,
+          28.6
+        ],
+        [
+          "Ống thoát gom về các ống đứng, dẫn ra điểm xả.",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "d7",
+      "day": 7,
+      "practice": true,
+      "lead": 1.2,
+      "min": 13,
+      "lines": [
+        [
+          "Ngày bảy, kiểm tra: cấp thoát nước ở các khu vệ sinh.",
+          "Ngày 7, kiểm tra: cấp thoát nước ở các khu vệ sinh."
+        ],
+        [
+          "Kết quả: hệ cấp thoát nước hoàn chỉnh.",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "d8",
+      "day": 8,
+      "lead": 2.0,
+      "min": 43,
+      "lines": [
+        [
+          "Ngày tám: chữa cháy và điện.",
+          "Ngày 8: chữa cháy và điện."
+        ],
+        [
+          "Trên hành lang, ống chữa cháy chạy dọc trần, rẽ nhánh xuống từng đầu phun.",
+          null,
+          28.6
+        ],
+        [
+          "Trong phòng, ống luồn dây đi tới từng hộp nối, ổ cắm, công tắc.",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "d9",
+      "day": 9,
+      "practice": true,
+      "lead": 1.6,
+      "min": 52,
+      "lines": [
+        [
+          "Ngày chín, kiểm tra tổng hợp: ghép đủ năm hệ thành một tầng hoàn chỉnh.",
+          "Ngày 9, kiểm tra tổng hợp: ghép đủ 5 hệ thành một tầng hoàn chỉnh."
+        ],
+        [
+          "Đi lại một vòng trong tầng: hành lang, từng phòng, đủ năm hệ đúng màu filter.",
+          "Đi lại một vòng trong tầng: hành lang, từng phòng, đủ 5 hệ đúng màu filter.",
+          31.0
+        ],
+        [
+          "Sau chín ngày: một tầng Cơ Điện hoàn chỉnh như thế này.",
+          "Sau 9 ngày: một tầng Cơ Điện hoàn chỉnh như thế này."
+        ]
+      ]
+    },
+    {
+      "id": "end",
+      "lead": 0.8,
+      "min": 10,
+      "lines": [
+        [
+          "Tiến độ thi công Cơ Điện, chín ngày. Ống đúng màu, đúng hệ, đúng chỗ.",
+          "Tiến độ thi công Cơ Điện, 9 ngày. Ống đúng màu, đúng hệ, đúng chỗ."
+        ],
+        [
+          "Mô hình Cơ Điện từ Revit, đúng màu filter của view.",
+          null
+        ]
+      ]
+    }
+  ],
+  "finish": {
+    "spec": "specs/40-tach-lop-9-ngay-16x9.json",
+    "video": "../renders/tl9-ket-hop-x1.12.mp4",
+    "size": [
+      1920,
+      1080
+    ],
+    "out": "../final/40-tach-lop-9-ngay-x1.12-16x9.mp4",
+    "captions": {
+      "font_size": 44,
+      "margin_v": 64
+    },
+    "sfx": [
+      {
+        "file": "chuyen-canh_whoosh-nhanh.mp3",
+        "at": "d1",
+        "plus": 0.2,
+        "vol": 0.5
+      },
+      {
+        "file": "chuyen-canh_whoosh-nhanh.mp3",
+        "at": "d9",
+        "plus": 1.0,
+        "vol": 0.5
+      },
+      {
+        "file": "hien-chu_ding-3s.mp3",
+        "at": "end",
+        "plus": 0.4,
+        "vol": 0.8
+      }
+    ],
+    "bed": {
+      "file": "../audio/bed-tl9.wav",
+      "vol": 0.45
+    },
+    "speed": 1.12
+  }
+}

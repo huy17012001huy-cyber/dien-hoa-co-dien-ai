@@ -1,0 +1,76 @@
+{
+  "slug": "d09-bai-giang",
+  "title": "Đọc nhanh sơ đồ nguyên lý cấp nước tòa nhà",
+  "narration": {
+    "lang": "vi",
+    "engine": "vieneu",
+    "voice": "Hải Đăng"
+  },
+  "watermark": "",
+  "thumbnail": {
+    "kicker": "Bài giảng mẫu · Diễn họa Cơ Điện bằng AI",
+    "lines": [
+      "Đọc nhanh",
+      "sơ đồ cấp nước"
+    ],
+    "number": null,
+    "number_label": ""
+  },
+  "thumbnail_intro": 0,
+  "pacing": {
+    "lead": 1.0,
+    "gap": 0.6,
+    "section_gap": 1.4,
+    "tail": 4.0
+  },
+  "music": [
+    {
+      "from_beat": 1,
+      "prompt": "KHÔNG chạy music.py (cần ElevenLabs trả phí). Nhạc nền miễn phí: reelcrew music plan/make --adapter synth → audio/music/bed-1.mp3"
+    }
+  ],
+  "beats": [
+    {"id": 1, "sec": "hook", "text": "Anh chị mở bản vẽ cấp nước của một tòa nhà, thấy chằng chịt đường ống và ký hiệu."},
+    {"id": 2, "sec": "hook", "text": "Nhưng sơ đồ nguyên lý thật ra kể một câu chuyện khá đơn giản."},
+    {"id": 3, "sec": "hook", "text": "Nước đi từ dưới đất, lên mái, rồi chảy xuống từng tầng."},
+
+    {"id": 4, "sec": "title", "text": "Bài này mình cùng đọc nhanh sơ đồ nguyên lý cấp nước tòa nhà."},
+
+    {"id": 5, "sec": "spine", "text": "Mình xem kiểu sơ đồ có bể ngầm dưới đất và bể mái trên cao."},
+    {"id": 6, "sec": "spine", "text": "Đường đi chính là: bể ngầm, trạm bơm, ống đứng, bể mái, rồi xuống các tầng."},
+    {"id": 7, "sec": "spine", "text": "Mình đi lần lượt: trạm bơm, đường lên mái, vùng áp lực, rồi các van và đồng hồ."},
+
+    {"id": 8, "sec": "bom", "text": "Bắt đầu ở bể ngầm, nơi trữ nước cấp vào tòa nhà."},
+    {"id": 9, "sec": "bom", "text": "Ngay cạnh là trạm bơm, với bơm chính và bơm dự phòng đặt song song."},
+    {"id": 10, "sec": "bom", "text": "Bình thường, bơm chính chạy để đẩy nước đi."},
+    {"id": 11, "sec": "bom", "text": "Khi bơm chính hỏng hay cần bảo trì, bơm dự phòng vào thay."},
+    {"id": 12, "sec": "bom", "text": "Nhờ vậy, việc cấp nước không bị gián đoạn."},
+
+    {"id": 13, "sec": "mai", "text": "Từ trạm bơm, nước được đẩy theo ống đứng lên bể mái."},
+    {"id": 14, "sec": "mai", "text": "Bể mái là chỗ trữ nước trên cao."},
+    {"id": 15, "sec": "mai", "text": "Từ đây, nước chảy xuống các tầng nhờ trọng lực."},
+    {"id": 16, "sec": "mai", "text": "Nên trên sơ đồ, anh chị sẽ thấy một đường đi lên mái, rồi đường đi xuống tỏa ra từng tầng."},
+
+    {"id": 17, "sec": "vung", "text": "Nhưng với tòa cao tầng, có một vấn đề."},
+    {"id": 18, "sec": "vung", "text": "Càng xuống tầng thấp, cột nước phía trên càng cao, nên áp lực càng lớn."},
+    {"id": 19, "sec": "vung", "text": "Áp quá cao thì vòi xả mạnh, thiết bị và đường ống nhanh hỏng."},
+    {"id": 20, "sec": "vung", "text": "Vì vậy, người thiết kế chia tòa nhà thành nhiều vùng áp lực."},
+    {"id": 21, "sec": "vung", "text": "Mỗi vùng là một nhóm tầng liền nhau."},
+    {"id": 22, "sec": "vung", "text": "Ở vùng thấp, nước đi qua van giảm áp."},
+    {"id": 23, "sec": "vung", "text": "Van giảm áp hạ áp lực xuống mức phù hợp, trước khi nước vào các tầng."},
+
+    {"id": 24, "sec": "van", "text": "Giờ nhìn kỹ các ký hiệu nhỏ trên đường ống."},
+    {"id": 25, "sec": "van", "text": "Ngay sau bơm là van một chiều."},
+    {"id": 26, "sec": "van", "text": "Nó cho nước đi lên, nhưng chặn nước chảy ngược về bơm khi bơm dừng."},
+    {"id": 27, "sec": "van", "text": "Van chặn đặt trước và sau bơm, và ở đầu các nhánh."},
+    {"id": 28, "sec": "van", "text": "Khi cần bảo trì, đóng van chặn để cô lập một đoạn, phần còn lại vẫn chạy."},
+    {"id": 29, "sec": "van", "text": "Còn đồng hồ áp cho biết áp lực tại điểm đó, để kiểm tra hệ thống chạy đúng."},
+
+    {"id": 30, "sec": "tomtat", "text": "Tóm lại, đọc sơ đồ cấp nước, anh chị cứ lần theo đường nước."},
+    {"id": 31, "sec": "tomtat", "text": "Bể ngầm, trạm bơm có dự phòng, ống đứng lên bể mái, rồi xuống các tầng theo từng vùng."},
+    {"id": 32, "sec": "tomtat", "text": "Trên đường đi: van một chiều chống chảy ngược, van giảm áp hạ áp, van chặn để bảo trì, đồng hồ áp để kiểm tra."},
+    {"id": 33, "sec": "tomtat", "text": "Ký hiệu có thể khác nhau giữa các bản vẽ, nên anh chị luôn đối chiếu với bảng chú thích."},
+
+    {"id": 34, "sec": "hoi", "text": "Anh chị đọc sơ đồ cấp nước hay vướng chỗ nào? Kể mình nghe nhé."}
+  ]
+}

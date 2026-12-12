@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mô hình Cơ Điện</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="xem.css">
+</head>
+<body>
+<header class="dau">
+  <img class="logo" src="07_DSCons_XepNgang_DuongBan_KhongNen.svg" alt="DSCons">
+  <h1 id="tieu-de">Mô hình Cơ Điện</h1>
+  <button id="mo-bang" class="nut nut-bang" aria-expanded="false" aria-controls="bang">Bảng chọn</button>
+</header>
+
+<main class="khung">
+  <canvas id="canh" aria-label="Mô hình 3D: kéo để xoay, chụm hai ngón hoặc lăn chuột để thu phóng, chạm vào thiết bị để xem thông số"></canvas>
+  <div id="nhan" class="lop-nhan" aria-hidden="true"></div>
+
+  <aside id="bang" class="bang">
+    <section>
+      <h2>Hệ thống</h2>
+      <div id="ds-he" class="ds-he"></div>
+      <label class="dong"><input type="checkbox" id="tuong-mo" checked> Tường, sàn mờ</label>
+    </section>
+    <section>
+      <h2>Cắt theo tầng</h2>
+      <select id="chon-tang" aria-label="Chọn tầng"></select>
+      <label class="dong cot">Cắt ở cao độ <output id="cao-do-cat"></output>
+        <input type="range" id="thanh-cat" min="0" max="100" value="100">
+      </label>
+    </section>
+    <section>
+      <h2>Góc nhìn</h2>
+      <div id="ds-goc" class="ds-goc"></div>
+      <div class="hang">
+        <button id="luu-goc" class="nut phu">Lưu góc này</button>
+        <button id="chep-goc" class="nut phu">Chép góc</button>
+      </div>
+    </section>
+  </aside>
+
+  <section id="the-tin" class="the-tin" hidden aria-live="polite">
+    <button id="dong-tin" class="dong-tin" aria-label="Đóng">×</button>
+    <h2 id="tin-ten"></h2>
+    <p id="tin-phu" class="phu"></p>
+    <table id="tin-bang"></table>
+    <button id="ghim" class="nut">Ghim nhãn</button>
+  </section>
+
+  <div id="cho" class="cho" role="status">
+    <img src="07_DSCons_XepNgang_DuongBan_KhongNen.svg" alt="" class="cho-logo">
+    <p id="cho-chu">Đang tải mô hình…</p>
+    <div class="cho-thanh"><div id="cho-tien"></div></div>
+  </div>
+</main>
+
+<footer class="chan">Kéo để xoay · chụm hai ngón hoặc lăn chuột để thu phóng · chạm vào thiết bị để xem thông số. Thông số đọc từ mô hình Revit, dùng để tham khảo.</footer>
+<script type="module" src="xem.js"></script>
+</body>
+</html>

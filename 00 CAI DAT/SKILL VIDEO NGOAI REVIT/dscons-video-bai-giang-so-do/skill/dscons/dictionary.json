@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "say": {
+    "DSCons": "Đê ét côn",
+    "VRF": "vê e ép",
+    "Chiller": "chi-lơ",
+    "AHU": "a hát u",
+    "FCU": "ép xê u",
+    "PAU": "pê a u",
+    "PPR": "pê pê e",
+    "uPVC": "u pê vê xê",
+    "HDPE": "hát đê pê e",
+    "PCCC": "phòng cháy chữa cháy",
+    "sprinkler": "xờ-prinh-cơ-lơ",
+    "cassette": "ca-xét",
+    "inverter": "in-vớc-tơ",
+    "drencher": "đren-chơ",
+    "MCB": "em xê bê",
+    "MCCB": "em xê xê bê",
+    "ACB": "a xê bê",
+    "ATS": "a tê ét",
+    "CO2": "xê ô hai",
+    "Revit": "rê-vít"
+  },
+  "hear": {
+    "fix": {},
+    "merge": [],
+    "terms": [
+      "DSCons",
+      "VRF",
+      "Chiller",
+      "sprinkler",
+      "PPR",
+      "HDPE",
+      "uPVC",
+      "cassette",
+      "Cơ Điện"
+    ]
+  },
+  "notes": "say: chữ viết -> cách giọng đọc (phụ đề giữ chữ viết). hear: chữ máy nghe nhầm -> chữ đúng. Từ điển thuật ngữ Cơ Điện của DSCons: chép vào thư mục làm việc (cạnh BRAND.md), đã có dictionary.json thì gộp mục say và terms, không chép đè."
+}

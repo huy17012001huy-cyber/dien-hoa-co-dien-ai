@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  farm-market composition (9:16). Look = styles/<style>.css picked by new-project --style.
+  Do not write scenes here: describe them in data/storyboard.json. build-timeline.mjs injects TIMING, BRAND and STORYBOARD;
+  media.py sets the clip length on <video id="clip"> (or removes it when there is no video).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Farm market</title>
+    <script src="lib/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="scenes.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="farm.css">
+    <link rel="stylesheet" href="styles/fresh.css">
+    <link rel="stylesheet" href="media.css">
+    <link rel="stylesheet" href="dscons-hinh-lon.css">
+  </head>
+  <body class="style-fresh">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" style="width: 1080px; height: 1920px">
+      <div id="paper" class="layer"></div>
+      <!-- the customer's hero clip (assets/media/clip.mp4 from media.py); hook + label scenes are transparent over it -->
+      <video id="clip" class="layer" src="assets/media/clip.mp4" data-start="0" data-duration="8" data-track-index="2" muted playsinline></video>
+      <div id="shake" class="layer"><div id="pulse" class="layer"><div id="stage" class="layer"></div></div></div>
+      <div id="mascot"></div><!-- the shared ink-paper runtime expects it; farm styles hide it -->
+      <div id="captions" class="layer"></div>
+      <div id="draft-badge"><div class="db-logo"><img src="assets/brand/logoOnLight.png" alt="DSCons"></div><div class="db-txt">Bản thử – nội dung chờ kiểm<span>Hình minh họa do AI dựng</span></div></div>
+      <div id="sig"><div class="sig-txt"></div></div>
+      <div id="flash" class="layer"></div>
+      <div id="fade" class="layer"></div>
+    </div>
+    <script src="timing.js"></script>
+    <script src="runtime/motion-runtime.js"></script>
+    <script src="runtime/karaoke-captions.js"></script>
+    <script src="runtime/brand-signature.js"></script>
+    <script src="runtime/scene-registry.js"></script>
+    <script src="scenes/ink-dom.js"></script>
+    <script src="scenes/ink-scenes.js"></script>
+    <script src="scenes/ink-cards.js"></script>
+    <script src="scenes/ink-main.js"></script>
+    <script src="scenes/farm-scenes.js"></script>
+    <script>
+      (() => {
+        if (!window.TIMING) return; // no timing.js yet: page.js reports it in LAYOUT
+        document.documentElement.lang = window.TIMING.language || "vi";
+        const kit = MotionKit.create(window.TIMING);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = kit.tl; // explicit registration: hyperframes lint checks this file
+        InkTheme.build(kit, {
+          // a hard cut ("none", used by the label over the running clip) swaps at once; paper moves keep the old sheet
+          // until the new one covers it
+          pickTransition: FarmScenes.pickTransition,
+          outro: (el, t1, next) => kit.tl.set(el, { autoAlpha: 0 }, next === "none" ? t1 : t1 + 0.65),
+        });
+      })();
+    </script>
+    <script src="page.js"></script>
+  </body>
+</html>

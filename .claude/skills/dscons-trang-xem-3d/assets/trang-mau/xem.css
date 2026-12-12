@@ -1,0 +1,56 @@
+/* DSCons: xanh đậm #005082, xanh nhạt #64C8DC (chỉ điểm nhấn lớn), nền rất nhạt #EBF5FA, Arial */
+:root { --dam: #005082; --nhat: #64C8DC; --nen: #EBF5FA; --chu: #1F2A30; --vien: #C9DCE6; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: Arial, sans-serif; color: var(--chu); background: #fff; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+.dau { display: flex; align-items: center; gap: 14px; padding: 8px 16px; border-bottom: 1px solid var(--vien); background: #fff; }
+.logo { height: 34px; width: auto; }
+.dau h1 { flex: 1; margin: 0; font-size: 18px; color: var(--dam); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.khung { position: relative; flex: 1; min-height: 0; }
+#canh { display: block; width: 100%; height: 100%; touch-action: none; background: var(--nen); }
+.bang { position: absolute; top: 12px; left: 12px; width: 250px; max-height: calc(100% - 24px); overflow: auto;
+  background: rgba(255, 255, 255, .96); border: 1px solid var(--vien); border-radius: 8px; padding: 6px 14px 12px; }
+.bang h2, .the-tin h2 { font-size: 14px; color: var(--dam); margin: 12px 0 6px; }
+.dong { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 4px 0; cursor: pointer; }
+.dong.cot { flex-direction: column; align-items: stretch; }
+.ds-he .dong i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .25); flex: none; }
+select, input[type=range] { width: 100%; font: inherit; }
+select { padding: 6px; border: 1px solid var(--vien); border-radius: 6px; background: #fff; }
+.ds-goc, .hang { display: flex; flex-wrap: wrap; gap: 6px; }
+.hang { margin-top: 8px; }
+.nut { font: inherit; font-size: 14px; padding: 8px 12px; min-height: 36px; border-radius: 6px; border: 1px solid var(--dam);
+  background: var(--dam); color: #fff; cursor: pointer; }
+.nut.phu { background: #fff; color: var(--dam); }
+.nut:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--nhat); outline-offset: 2px; }
+.nut-bang { display: none; }
+.the-tin { position: absolute; top: 12px; right: 12px; width: 320px; max-height: calc(100% - 24px); overflow: auto;
+  background: #fff; border: 1px solid var(--vien); border-left: 4px solid var(--dam); border-radius: 8px; padding: 4px 14px 12px; }
+.the-tin .phu { margin: 0 0 8px; font-size: 13px; color: #4A5A63; }
+.the-tin table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+.the-tin td { padding: 4px 6px; border-bottom: 1px solid var(--nen); vertical-align: top; word-break: break-word; }
+.the-tin td:first-child { color: #4A5A63; width: 45%; }
+.dong-tin { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 24px; color: var(--dam); cursor: pointer; }
+.lop-nhan { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.nhan { position: absolute; transform: translate(-50%, -100%); background: var(--dam); color: #fff; font-size: 12px;
+  padding: 3px 8px; border-radius: 4px; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.nhan::after { content: ''; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent;
+  border-bottom: 0; border-top-color: var(--dam); }
+.cho { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; background: #fff; z-index: 5; }
+.cho[hidden] { display: none; }
+.cho-logo { height: 52px; }
+.cho p { margin: 0; color: var(--dam); }
+.cho-thanh { width: min(320px, 70vw); height: 6px; border-radius: 3px; background: var(--nen); overflow: hidden; }
+#cho-tien { height: 100%; width: 0; background: var(--dam); transition: width .2s; }
+.chan { font-size: 12px; color: #4A5A63; padding: 6px 16px; border-top: 1px solid var(--vien); }
+
+@media (max-width: 640px) {
+  .dau { padding: 6px 10px; gap: 8px; }
+  .logo { height: 26px; }
+  .dau h1 { font-size: 15px; }
+  .nut-bang { display: inline-block; }
+  .bang { display: none; top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 55%; border-radius: 12px 12px 0 0; }
+  .bang.mo { display: block; }
+  .the-tin { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 50%; border-radius: 12px 12px 0 0; border-left: 1px solid var(--vien); border-top: 4px solid var(--dam); }
+  .chan { display: none; }
+}

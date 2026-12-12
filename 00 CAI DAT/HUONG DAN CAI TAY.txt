@@ -1,0 +1,47 @@
+CÀI TAY KHI AI KHÔNG CÀI ĐƯỢC
+
+Thường anh chị chỉ cần chép đoạn trong "LOI NHAC CAI PHAN MEM.txt" vào ô chat của AI. Dùng tệp này khi AI không chạy được lệnh cài (ví dụ Codex chạy lệnh trong hộp cát không có mạng) hoặc anh chị muốn tự cài.
+
+1. Mở PowerShell thường (không cần mở bằng quyền quản trị), chạy từng dòng, cửa sổ hỏi đồng ý điều khoản thì anh chị tự đọc và trả lời:
+
+   winget install --id BlenderFoundation.Blender -e
+   winget install --id OpenJS.NodeJS.LTS -e
+   winget install --id Gyan.FFmpeg -e
+   winget install --id Python.Python.3.12 -e
+   winget install --id Git.Git -e
+
+   Máy đã có phần mềm nào thì winget báo đã cài, bỏ qua dòng đó.
+
+2. Đóng PowerShell, mở lại, xem số phiên bản:
+
+   blender --version
+   node --version
+   ffmpeg -version
+   python --version
+   git --version
+
+   Lệnh blender không nhận cũng không sao: bộ skill tự tìm Blender trong Program Files.
+
+3. Cài add-in: đóng Revit, mở thư mục 00 CAI DAT\ADDIN LAY MAU, đọc huong-dan.html rồi chạy cai-dat.bat.
+
+4. Kiểm máy cho bộ skill. Mở PowerShell ngay trong thư mục dự án (thư mục chứa tệp "DOC TRUOC.html"), chạy:
+
+   python ".claude\skills\edit-video\scripts\check_machine.py" --blender
+
+   Mỗi dòng ✗ là một mục còn thiếu, cuối dòng ghi mã mục và dung lượng. Cài từng mục, ví dụ:
+
+   python ".claude\skills\edit-video\scripts\check_machine.py" --install packages
+
+   Gói Python cài vào thư mục riêng .video-mep trong thư mục người dùng, không đụng Python của máy. Chạy lại lệnh kiểm không có --install: xong khi dòng cuối là "✓ Machine ready".
+
+5. Giọng đọc tiếng Việt VieNeu: anh chị cài theo hướng dẫn trên trang GitHub của VieNeu, người dạy hướng dẫn trong video:
+
+   https://github.com/pnnbao97/VieNeu-TTS
+
+   Tài liệu khóa không kèm gói giọng, bộ skill cũng không tự tải. Cài xong, anh chị chạy thử VieNeu một lần theo trang đó để nó lấy mô hình giọng về máy. Lệnh kiểm máy ở bước 4 chỉ báo giọng đã có hay chưa (dòng "VieNeu voice"). Chưa có giọng thì các bước khác vẫn làm được (dựng hình, nhạc nền, ghép video), chỉ chưa có lời đọc.
+
+6. Kiểm máy và đo thời gian (bài 3.7): mở dự án trong công cụ AI và nói "kiểm máy giúp tôi". AI dùng skill dscons-kiem-may, ghi bảng ước tính vào thư mục 02 SAN PHAM. Tự chạy thì dùng lệnh:
+
+   python ".claude\skills\dscons-kiem-may\scripts\kiem_may.py"
+
+   Dùng Codex hoặc Antigravity thì thay ".claude\skills" bằng ".agents\skills" (hai bộ giống nhau về việc làm).

@@ -1,0 +1,46 @@
+#side { position: absolute; left: 0; top: 0; box-sizing: border-box; background: #fff; box-shadow: 8px 0 30px rgba(0,40,70,.08); }
+#logo { width: 250px; display: block; }
+h1 { color: var(--dark); line-height: 1.1; }
+#sub { position: absolute; box-sizing: border-box; background: var(--dark); color: #fff; line-height: 1.25; padding: 12px 26px 14px; text-align: center; }
+#tag { position: absolute; background: rgba(255,255,255,.94); border-left: 10px solid var(--dark); padding: 16px 30px 18px 26px; font-size: 56px; font-weight: 700; color: var(--dark); white-space: nowrap; }
+#end { position: absolute; box-sizing: border-box; background: rgba(255,255,255,.95); border-left: 14px solid var(--dark); padding: 40px 44px; }
+#end img { display: block; margin-bottom: 26px; }
+#end .t { font-weight: 700; color: var(--dark); line-height: 1.12; }
+#end .s { font-size: 40px; color: var(--ink); margin-top: 14px; }
+
+/* 16:9: the nine days as a list on the left */
+[data-format=wide] #side { width: 760px; height: 1080px; padding: 48px 56px 0 64px; }
+[data-format=wide] h1 { margin: 20px 0; font-size: 44px; }
+[data-format=wide] #card { display: none; }
+[data-format=wide] .day { display: flex; align-items: center; height: 70px; border-left: 6px solid var(--light); padding-left: 20px; margin-bottom: 4px; color: var(--ink); font-size: 30px; }
+[data-format=wide] .day b { width: 136px; flex: none; font-style: normal; }
+[data-format=wide] .day i { font-style: normal; }
+[data-format=wide] .day span { font-size: 27px; }
+[data-format=wide] .day.p { color: var(--mute); border-left-color: #c8d3db; }
+[data-format=wide] .day.on { background: var(--dark); color: #fff; border-left-color: var(--light); }
+[data-format=wide] .day.done b::after { content: ' ✓'; color: var(--dark); }
+[data-format=wide] #sub { bottom: 54px; font-size: 38px; }
+[data-format=wide] #tag { left: 64px; top: 56px; }
+[data-format=wide] #fee { position: absolute; left: 64px; bottom: 44px; margin: 0; font-size: 40px; }
+[data-format=wide] #end { left: 64px; top: 170px; width: 900px; }
+[data-format=wide] #end img { width: 360px; }
+[data-format=wide] #end .t { font-size: 72px; }
+
+/* 9:16: the nine days as a row of numbers, the current day as a card under it, the model below */
+[data-format=tall] #side { width: 1080px; height: 850px; padding: 190px 80px 0; box-shadow: 0 8px 30px rgba(0,40,70,.08); }
+[data-format=tall] h1 { margin: 100px 0 22px; width: 820px; font-size: 52px; }
+[data-format=tall] #days { display: flex; justify-content: space-between; width: 820px; }
+[data-format=tall] .day { width: 76px; height: 76px; box-sizing: border-box; border: 5px solid var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--ink); }
+[data-format=tall] .day i, [data-format=tall] .day span { display: none; }
+[data-format=tall] .day.p { border-color: #c8d3db; color: var(--mute); }
+[data-format=tall] .day.done { background: var(--pale); }
+[data-format=tall] .day.on { background: var(--dark); border-color: var(--dark); color: #fff; }
+[data-format=tall] #card { margin-top: 26px; width: 820px; }
+[data-format=tall] #card .k { font-size: 60px; font-weight: 700; color: var(--dark); }
+[data-format=tall] #card .t { font-size: 46px; line-height: 1.2; color: var(--ink); margin-top: 6px; }
+[data-format=tall] #fee { position: absolute; left: 80px; top: 610px; margin: 0; }
+[data-format=tall] #sub { left: 80px; width: 820px; bottom: 484px; font-size: 44px; }
+[data-format=tall] #tag { left: 80px; top: 380px; }
+[data-format=tall] #end { left: 80px; top: 560px; width: 820px; }
+[data-format=tall] #end img { width: 320px; }
+[data-format=tall] #end .t { font-size: 64px; }

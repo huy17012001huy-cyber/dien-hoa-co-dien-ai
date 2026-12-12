@@ -1,0 +1,26 @@
+# Tệp anh chị bỏ vào thư mục chuẩn bị và sản phẩm là của anh chị: Git bỏ qua, không đẩy đi, không đụng khi git pull.
+# Chỉ giữ cây thư mục (tệp .gitkeep).
+/01 CHUAN BI/**
+!/01 CHUAN BI/**/
+!/01 CHUAN BI/**/.gitkeep
+/02 SAN PHAM/**
+!/02 SAN PHAM/**/
+!/02 SAN PHAM/**/.gitkeep
+
+# Tệp máy tự sinh khi chạy lệnh của bộ skill
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+node_modules/
+
+# Tệp tạm
+*.tmp
+*.temp
+*.bak
+*.log
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

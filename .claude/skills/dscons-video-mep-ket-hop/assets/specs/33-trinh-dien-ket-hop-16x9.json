@@ -1,0 +1,4 @@
+{ "video": "../renders/l5-ket-hop.mp4", "size": [1920, 1080], "duration": 60, "out": "../final/33-trinh-dien-ket-hop-16x9.mp4",
+  "sfx": [ { "file": "chuyen-canh_whoosh-nhanh.mp3", "t": 7.75, "vol": 0.35 },
+           { "file": "hien-chu_ding-3s.mp3", "t": 55.1, "vol": 0.9 } ],
+  "bed": { "file": "../audio/bed-l5.wav", "vol": 0.5 } }

@@ -1,0 +1,56 @@
+{
+ "duration": 52.3,
+ "voice": "Hải Đăng",
+ "lines": [
+  {
+   "id": "M01",
+   "text": "Chủ đầu tư hỏi: tòa nhà này nên dùng VRF hay Chiller? Anh chị trả lời sao?",
+   "say": "Chủ đầu tư hỏi: tòa nhà này nên dùng vê e ép hay chi-lơ? Anh chị trả lời sao?",
+   "at": 0.9
+  },
+  {
+   "id": "M02",
+   "text": "Chào anh chị, mình là Gió. Mình so nhanh hai hệ này nhé.",
+   "at": 7.1
+  },
+  {
+   "id": "M03",
+   "text": "VRF là hệ nhiều dàn lạnh dùng chung một hệ ống gas lạnh. Mỗi khu bật tắt riêng, không cần vòng nước.",
+   "say": "Vê e ép là hệ nhiều dàn lạnh dùng chung một hệ ống ga lạnh. Mỗi khu bật tắt riêng, không cần vòng nước.",
+   "at": 10.84
+  },
+  {
+   "id": "M04",
+   "text": "Hệ này hợp tòa nhà vừa, nhiều phòng, mỗi phòng dùng giờ khác nhau.",
+   "at": 16.35
+  },
+  {
+   "id": "M05",
+   "text": "Chiller là máy làm lạnh nước. Nước lạnh chạy theo ống tới AHU, tức tủ xử lý không khí, và FCU, tức dàn quạt lạnh trong phòng.",
+   "say": "Chi-lơ là máy làm lạnh nước. Nước lạnh chạy theo ống tới a hát u, tức tủ xử lý không khí, và ép xê u, tức dàn quạt lạnh trong phòng.",
+   "at": 20.17
+  },
+  {
+   "id": "M06",
+   "text": "Hệ này có phòng máy trung tâm, hợp tòa nhà lớn, tải lạnh lớn và đều. Loại giải nhiệt nước còn cần tháp giải nhiệt.",
+   "at": 27.24
+  },
+  {
+   "id": "M07",
+   "text": "Vậy chọn hệ nào? Anh chị xem bốn điều: quy mô tòa nhà, cách dùng từng khu, chỗ đặt phòng máy, và đội vận hành.",
+   "at": 33.84
+  },
+  {
+   "id": "M08",
+   "text": "Tóm lại: nhiều phòng, dùng giờ khác nhau, nghĩ tới VRF. Tòa nhà lớn, tải đều, có chỗ đặt phòng máy, nghĩ tới Chiller.",
+   "say": "Tóm lại: nhiều phòng, dùng giờ khác nhau, nghĩ tới vê e ép. Tòa nhà lớn, tải đều, có chỗ đặt phòng máy, nghĩ tới chi-lơ.",
+   "at": 40.08
+  },
+  {
+   "id": "M09",
+   "text": "Công trình anh chị đang làm dùng hệ nào? Kể mình nghe nhé.",
+   "at": 46.68
+  }
+ ],
+ "note": "D8 bản thử. at = line start (s): estimates until the voice exists; after build-vo.py run tools/place-lines.py, which sets every at, the duration here and window.MUSIC.drop in story.js from the measured lines. say = what VieNeu reads (pronunciations from the demo folder's dictionary.json); text = what the screen and the word anchors use. Every claim is in data/facts.md, waiting for Sếp."
+}

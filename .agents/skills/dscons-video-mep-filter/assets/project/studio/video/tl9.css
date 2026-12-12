@@ -1,0 +1,14 @@
+#fade { position: absolute; inset: 0; background: #fff; opacity: 0; }
+#panel { position: absolute; left: 64px; top: 56px; background: rgba(255,255,255,.94); border-left: 10px solid var(--dark); padding: 16px 30px 18px 26px; white-space: nowrap; }
+#panel .k { font-size: 34px; font-weight: 700; color: var(--ink); }
+#panel .t { font-size: 58px; font-weight: 700; color: var(--dark); }
+#result { position: absolute; left: 64px; top: 236px; background: var(--dark); color: #fff; padding: 12px 26px 14px; font-size: 40px; font-weight: 700; white-space: nowrap; }
+#title { position: absolute; left: 64px; top: 300px; background: rgba(255,255,255,.95); border-left: 14px solid var(--dark); padding: 30px 44px 34px; }
+#title .k { font-size: 40px; font-weight: 700; color: var(--ink); }
+#title .t { font-size: 96px; font-weight: 700; color: var(--dark); line-height: 1.1; }
+#title .s { font-size: 44px; color: var(--ink); margin-top: 10px; }
+#logo { position: absolute; right: 64px; top: 64px; width: 280px; background: #fff; padding: 12px 18px; }
+#end { position: absolute; left: 64px; top: 170px; width: 900px; box-sizing: border-box; background: rgba(255,255,255,.95); border-left: 14px solid var(--dark); padding: 40px 44px; }
+#end img { display: block; width: 360px; margin-bottom: 26px; }
+#end .t { font-size: 72px; font-weight: 700; color: var(--dark); line-height: 1.12; }
+#end .s { font-size: 40px; color: var(--ink); margin-top: 14px; }

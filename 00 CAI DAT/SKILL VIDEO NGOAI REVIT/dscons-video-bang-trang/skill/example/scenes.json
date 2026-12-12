@@ -1,0 +1,151 @@
+{
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 300,
+      "endMs": 4305,
+      "durMs": 4005,
+      "text": "Hệ chữa cháy tự động bằng đầu phun có hai kiểu hay gặp: hệ ướt và hệ khô."
+    },
+    {
+      "index": 2,
+      "startMs": 4555,
+      "endMs": 7433,
+      "durMs": 2878,
+      "text": "Ở hệ ướt, đường ống lúc nào cũng đầy nước, có sẵn áp lực."
+    },
+    {
+      "index": 3,
+      "startMs": 7683,
+      "endMs": 10425,
+      "durMs": 2742,
+      "text": "Khi đám cháy làm nóng, đầu phun ngay phía trên tự mở ra."
+    },
+    {
+      "index": 4,
+      "startMs": 10675,
+      "endMs": 13248,
+      "durMs": 2573,
+      "text": "Nước phun xuống liền, chỉ ở chỗ những đầu phun đã mở."
+    },
+    {
+      "index": 5,
+      "startMs": 13498,
+      "endMs": 16966,
+      "durMs": 3468,
+      "text": "Những đầu phun ở xa đám cháy vẫn đóng, nên nước không tràn khắp nơi."
+    },
+    {
+      "index": 6,
+      "startMs": 17216,
+      "endMs": 20335,
+      "durMs": 3119,
+      "text": "Hệ ướt đơn giản và phun nhanh, nên rất nhiều công trình dùng kiểu này."
+    },
+    {
+      "index": 7,
+      "startMs": 20585,
+      "endMs": 23799,
+      "durMs": 3214,
+      "text": "Nhưng ở chỗ lạnh dưới không độ, như kho đông lạnh, thì có vấn đề."
+    },
+    {
+      "index": 8,
+      "startMs": 24049,
+      "endMs": 27084,
+      "durMs": 3035,
+      "text": "Nước trong ống có thể đóng băng, làm nứt ống và hỏng đầu phun."
+    },
+    {
+      "index": 9,
+      "startMs": 27334,
+      "endMs": 30595,
+      "durMs": 3261,
+      "text": "Đó là lúc dùng hệ khô: trong ống không có nước, mà là khí nén."
+    },
+    {
+      "index": 10,
+      "startMs": 30845,
+      "endMs": 33748,
+      "durMs": 2903,
+      "text": "Nước được giữ lại sau một van riêng, đặt ở phòng không bị lạnh."
+    },
+    {
+      "index": 11,
+      "startMs": 33998,
+      "endMs": 37144,
+      "durMs": 3146,
+      "text": "Khi một đầu phun mở, khí thoát ra ngoài và áp trong ống giảm xuống."
+    },
+    {
+      "index": 12,
+      "startMs": 37394,
+      "endMs": 40701,
+      "durMs": 3307,
+      "text": "Van nhận ra áp giảm thì mở, cho nước chạy vào ống rồi mới tới đầu phun."
+    },
+    {
+      "index": 13,
+      "startMs": 40951,
+      "endMs": 44077,
+      "durMs": 3126,
+      "text": "Vì phải đẩy khí ra trước, hệ khô phun chậm hơn hệ ướt một chút."
+    },
+    {
+      "index": 14,
+      "startMs": 44327,
+      "endMs": 47563,
+      "durMs": 3236,
+      "text": "Hệ khô còn cần máy nén khí và van riêng, nên bảo dưỡng phức tạp hơn."
+    },
+    {
+      "index": 15,
+      "startMs": 47813,
+      "endMs": 50773,
+      "durMs": 2960,
+      "text": "Tóm lại: chỗ bình thường, không lo đóng băng, chọn hệ ướt."
+    },
+    {
+      "index": 16,
+      "startMs": 51023,
+      "endMs": 53692,
+      "durMs": 2669,
+      "text": "Chỗ có thể đóng băng, như kho đông lạnh, chọn hệ khô."
+    },
+    {
+      "index": 17,
+      "startMs": 53942,
+      "endMs": 56993,
+      "durMs": 3051,
+      "text": "Anh chị đã gặp công trình nào dùng hệ khô chưa? Kể mình nghe nhé."
+    }
+  ],
+  "scenes": [
+    {
+      "sceneIndex": 1,
+      "startMs": 300,
+      "endMs": 30595,
+      "sceneDurationMs": 30295,
+      "cueRange": [
+        1,
+        9
+      ],
+      "text": "Hệ chữa cháy tự động bằng đầu phun có hai kiểu hay gặp: hệ ướt và hệ khô. Ở hệ ướt, đường ống lúc nào cũng đầy nước, có sẵn áp lực. Khi đám cháy làm nóng, đầu phun ngay phía trên tự mở ra. Nước phun xuống liền, chỉ ở chỗ những đầu phun đã mở. Những đầu phun ở xa đám cháy vẫn đóng, nên nước không tràn khắp nơi. Hệ ướt đơn giản và phun nhanh, nên rất nhiều công trình dùng kiểu này. Nhưng ở chỗ lạnh dưới không độ, như kho đông lạnh, thì có vấn đề. Nước trong ống có thể đóng băng, làm nứt ống và hỏng đầu phun. Đó là lúc dùng hệ khô: trong ống không có nước, mà là khí nén.",
+      "idea": "Hệ ướt: ống luôn đầy nước có áp, chỉ đầu phun bị đám cháy làm nóng mới mở và phun, đầu ở xa vẫn đóng; đơn giản, phun nhanh nhưng ở chỗ dưới không độ nước đóng băng làm nứt ống, nên cần hệ khô (ống chứa khí nén).",
+      "subject": "Left to right on the top row: a water tank with a small pump, a long pipe filled with blue water, one sprinkler head above a small orange-red flame spraying blue drops onto it, two far sprinkler heads still closed (small red bulbs), two simple building outlines. Bottom row left to right: a cold room with a big blue snowflake and a low thermometer, a frozen pipe with blue ice inside and a red crack and a broken head, then an empty pipe with dashed lines and small air circles after a small orange arrow."
+    },
+    {
+      "sceneIndex": 2,
+      "startMs": 30845,
+      "endMs": 56993,
+      "sceneDurationMs": 26148,
+      "cueRange": [
+        10,
+        17
+      ],
+      "text": "Nước được giữ lại sau một van riêng, đặt ở phòng không bị lạnh. Khi một đầu phun mở, khí thoát ra ngoài và áp trong ống giảm xuống. Van nhận ra áp giảm thì mở, cho nước chạy vào ống rồi mới tới đầu phun. Vì phải đẩy khí ra trước, hệ khô phun chậm hơn hệ ướt một chút. Hệ khô còn cần máy nén khí và van riêng, nên bảo dưỡng phức tạp hơn. Tóm lại: chỗ bình thường, không lo đóng băng, chọn hệ ướt. Chỗ có thể đóng băng, như kho đông lạnh, chọn hệ khô. Anh chị đã gặp công trình nào dùng hệ khô chưa? Kể mình nghe nhé.",
+      "idea": "Hệ khô: nước chờ sau van ở phòng ấm, ống chứa khí nén; đầu phun mở thì khí thoát, áp giảm, van mở cho nước vào ống tới đầu phun; phun chậm hơn, cần máy nén khí và bảo dưỡng nhiều hơn; chỗ bình thường chọn hệ ướt, chỗ đóng băng chọn hệ khô.",
+      "subject": "Top row left to right: a small warm valve room (house outline with an orange-heated radiator) where a valve holds blue water back, a long pipe with dashed inner line and small air circles, the end sprinkler head open with grey air puffs and a small gauge whose needle drops, blue arrows of water under the pipe, blue drops spraying from the head, an hourglass with orange sand. Bottom row: an air compressor with a wrench, a two-way choice: one branch to an orange sun and a blue-filled pipe, the other to a blue snowflake and a dashed air-filled pipe, then an empty speech bubble with three dots."
+    }
+  ]
+}

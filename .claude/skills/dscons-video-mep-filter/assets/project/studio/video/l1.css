@@ -1,0 +1,23 @@
+#fade { position: absolute; inset: 0; background: #fff; opacity: 0; }
+#panel { position: absolute; background: rgba(255,255,255,.94); border-left: 10px solid var(--dark); padding: 16px 30px 18px 26px; white-space: nowrap; }
+#panel .k { font-size: 34px; font-weight: 700; color: var(--ink); }
+#panel .t { font-size: 60px; font-weight: 700; color: var(--dark); }
+#logo { position: absolute; width: 280px; background: #fff; padding: 12px 18px; }
+#end { position: absolute; box-sizing: border-box; background: rgba(255,255,255,.95); border-left: 14px solid var(--dark); padding: 40px 44px; }
+#end img { display: block; margin-bottom: 26px; }
+#end .t { font-weight: 700; color: var(--dark); line-height: 1.12; }
+#end .s { color: var(--ink); margin-top: 14px; }
+
+[data-format=wide] #panel { left: 64px; top: 56px; }
+[data-format=wide] #logo { right: 64px; top: 64px; }
+[data-format=wide] #end { left: 64px; top: 170px; width: 900px; }
+[data-format=wide] #end img { width: 360px; }
+[data-format=wide] #end .t { font-size: 72px; }
+[data-format=wide] #end .s { font-size: 40px; }
+
+[data-format=tall] #panel { left: 80px; top: 380px; }
+[data-format=tall] #logo { left: 80px; top: 200px; }
+[data-format=tall] #end { left: 80px; top: 560px; width: 820px; }
+[data-format=tall] #end img { width: 320px; }
+[data-format=tall] #end .t { font-size: 64px; }
+[data-format=tall] #end .s { font-size: 40px; }

@@ -1,0 +1,18 @@
+{
+ "duration": 130.287,
+ "voice": "audio/vo/vo-track.wav",
+ "sfx_dir": "audio/sfx",
+ "cues": [],
+ "music": {
+  "volume": 0.11,
+  "beds": [
+   {
+    "file": "audio/music/bed-1.mp3",
+    "from": 0.0,
+    "to": 130.287,
+    "fade_in": 2.5,
+    "fade_out": 2.5
+   }
+  ]
+ }
+}

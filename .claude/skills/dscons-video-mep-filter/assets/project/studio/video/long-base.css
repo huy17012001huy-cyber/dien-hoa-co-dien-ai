@@ -1,0 +1,11 @@
+/* Shared by the long video pages, in both frames (html[data-format]). */
+:root { --dark: #263238; --light: #F2B134; --pale: #F2F4F6; --ink: #1f2a33; --mute: #5d6b77; }
+html, body { margin: 0; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+html[data-format=wide], html[data-format=wide] body { width: 1920px; height: 1080px; }
+html[data-format=tall], html[data-format=tall] body { width: 1080px; height: 1920px; }
+body { position: relative; }
+canvas { position: absolute; inset: 0; display: block; }
+html[data-layer=overlay], html[data-layer=overlay] body { background: transparent !important; }
+html[data-layer=overlay] canvas { display: none; }
+html[data-layer=lines], html[data-layer=lines] body { background: transparent !important; }
+.fee { display: inline-block; margin-top: 22px; padding: 10px 24px 12px; background: var(--dark); color: #fff; font-size: 48px; font-weight: 700; }

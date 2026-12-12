@@ -1,0 +1,24 @@
+# Kết thúc dòng: tệp .bat của Windows cần CRLF, script .sh và .py cần LF trên mọi máy.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+
+# Tệp nhị phân: Git không đổi gì bên trong
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.glb binary
+*.dll binary
+*.pdf binary
+*.mp4 binary
+*.mp3 binary
+*.wav binary
+*.ttf binary
+*.woff2 binary
+
+# Gói add-in có mã kiểm SHA256.txt: giữ nguyên từng byte, không đổi kết thúc dòng
+00[[:space:]]CAI[[:space:]]DAT/ADDIN[[:space:]]LAY[[:space:]]MAU/** -text

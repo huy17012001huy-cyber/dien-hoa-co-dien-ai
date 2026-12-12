@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>D8 VRF hay Chiller (bản thử)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  html,body{margin:0;background:var(--bg);overflow:hidden}canvas{display:block}
+  #hl{position:absolute;left:0;right:0;top:86px;text-align:center;font:700 76px/1.1 var(--display);color:var(--ink);letter-spacing:-1px}
+  #hl span{display:inline-block;margin:0 .13em;will-change:transform,filter,opacity}
+  #hl span.acc{color:var(--accent)}
+  #sym{position:absolute;width:300px;height:auto;transform:translate(-50%,-50%);opacity:0}
+  #title{position:absolute;left:0;right:0;top:820px;text-align:center;font:700 84px/1 var(--display);color:var(--ink);opacity:0}
+  #title b{color:var(--accent)}
+  #end{position:absolute;left:0;right:0;top:250px;text-align:center;opacity:0}
+  #end img{width:720px;height:auto;display:block;margin:0 auto}
+  #end p{margin:70px 0 0;font:700 58px var(--display);color:var(--ink)}
+  #end p b{color:var(--accent)}
+  #cta{position:absolute;left:50%;top:760px;transform:translateX(-50%);font:700 44px var(--display);color:var(--bg);background:var(--accent);border-radius:999px;padding:20px 52px;opacity:0;box-shadow:0 0 50px var(--accentGlow);white-space:nowrap}
+  #ripple{position:absolute;left:50%;top:812px;width:10px;height:10px;border:3px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);opacity:0}
+  .note{position:absolute;bottom:22px;font:400 22px/1.2 var(--display);color:rgba(235,245,250,.86)}
+  #draft{right:40px}#ainote{left:40px}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
+</head><body>
+<div id="hl"></div>
+<img id="sym" alt=""><div id="title"></div>
+<div id="end"><img alt=""><p></p></div>
+<div id="cta"></div><div id="ripple"></div>
+<div class="note" id="ainote"></div><div class="note" id="draft"></div>
+<script src="aspect.js"></script>
+<script>window.ASPECT = '16:9'; window.SIZE = '1920x1080';</script>
+<script src="../brand.js"></script>
+<script src="../character.js"></script>
+<script src="vo-data.js"></script>
+<script src="../story.js"></script>
+<script type="module">
+/* D8 explainer (16:9). Gió, an original presenter robot, explains VRF and Chiller beside simple diagrams drawn on canvas
+   cards. Built on the mascot-3d promo page: brand, character and every word, card and time come from brand.js,
+   character.js and story.js. Pure function of t; sound cues in window.EVENTS; render contract renderFrame/DURATION/READY. */
+import * as THREE from 'three';
+import { createMiniBot } from '../lib/mascot.js';
+import { createMascot, loadModels } from '../lib/model.js';
+window.READY = false;
+await loadModels(window.CHARACTER);
+import { createStage, rgba } from '../lib/stage.js';
+
+const BR = window.BRAND, C = BR.colors, FD = BR.fonts?.display || 'Arial';
+Object.entries({ bg: C.bg, ink: C.ink, accent: C.accent, accentGlow: rgba(C.accent, 0.35), display: FD }).forEach(([k, v]) => document.documentElement.style.setProperty('--' + k, v));
+const { beat: BEAT, drop: DROP } = window.MUSIC, B = (n) => DROP + n * BEAT;
+const VO = Object.fromEntries(window.VO.map((l) => [l.id, l]));
+const norm = (s) => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '');
+const word = (id, k, nth = 0) => {
+  const l = VO[id]; if (!l) throw new Error('no narration line ' + id);
+  if (typeof k === 'number') return l.at + l.words[Math.min(k, l.words.length - 1)].s;
+  const hits = l.words.filter((w) => norm(w.w).startsWith(norm(k))); if (!hits.length) throw new Error(`"${k}" not in ${id}`);
+  return l.at + hits[Math.min(nth, hits.length - 1)].s;
+};
+const S = window.STORY({ DROP, BEAT, B, word, VO });
+window.DURATION = S.duration;
+const SC = S.scenes;
+// per scene: the camera (position, target), the mascot [x, y, z, scale, turn], the card [x, y, z, turn] and its scale
+const LAYOUT = {
+  hook: { cam: [0.3, 0.5, 9.6], look: [0.3, 0.1, 0], hero: [-2.75, -0.45, 0.3, 0.95, 0.45], card: [1.45, -0.05, 0.6, -0.22], cs: 1 },
+  reveal: { cam: [0, 0.5, 10], look: [0, 0.4, 0], hx: [-2.75, -3.4], hy: -0.6, hs: [0.95, 0.8], markY: 0.95 },
+  diagram: { cam: [0.2, 0.4, 9.4], look: [0.4, 0, 0], hero: [-3.0, -0.45, 0.3, 0.95, 0.5], card: [1.45, -0.08, 0.6, -0.16], cs: 1 },
+  features: { cam: [1.1, 0.1, 12.8], look: [1.1, -0.45, 0], hero: [-3.45, -0.6, 0.4, 0.9, 0.55], pos4: [[-1.0, 0.45], [1.75, 0.45], [-1.0, -1.55], [1.75, -1.55]], off: [0.9, 0.1], cs: 0.86, bot: [-0.4, 0.95], bs: 0.72 },
+  recap: { cam: [0.2, 0.4, 9.4], look: [0.4, 0, 0], hero: [-3.0, -0.45, 0.3, 0.95, 0.5], card: [1.45, -0.15, 0.6, -0.16], cs: 1 },
+  end: { cam: [0, 0.6, 10.5], look: [0, 0.9, 0], hero: [3.55, -0.55, 0.6, 0.85, -0.5] },
+};
+const camAt = (l, dx = 0, dz = 0) => { cam.position.set(l.cam[0] + dx, l.cam[1], l.cam[2] - dz); cam.lookAt(l.look[0], l.look[1], l.look[2]); };
+const EVENTS = []; const cue = (t, sound, db = -16) => EVENTS.push({ t: +t.toFixed(3), sound, db });
+
+const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eio = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const eo = (p) => 1 - Math.pow(1 - p, 3);
+const eob = (p) => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const hash = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// ---------------- stage + characters ----------------
+// floating props kept off the cards and the corner notes (props[0] and props[4] hide on the end card)
+const ST = createStage({ props: [['torus', 'part', [-5.2, -0.8, 0.6]], ['box', 'body', [14, 5, -8]], ['ball', 'body', [-4.7, 1.4, -3]], ['box', 'part', [-6.4, 2.3, -4.5], 0.7], ['ring', 'body', [-5.6, -1.7, -1.5]]] }); const { scene, cam, composer, bloom, props } = ST;
+const hero = createMascot(window.CHARACTER); scene.add(hero.root);
+const NB = 3, RING = [90, 210, 330].map((d) => ({ x: Math.cos((d * Math.PI) / 180), y: Math.sin((d * Math.PI) / 180) }));
+const bots = RING.map(() => { const b = createMiniBot(window.CHARACTER); scene.add(b); return b; });
+
+// talking: the mouth follows the narration's word times, the hands gesture while a line is spoken
+const LINES = window.VO;
+function speech(t) {
+  for (const l of LINES) {
+    if (t < l.at - 0.05 || t > l.at + l.dur + 0.05) continue;
+    const w = l.words.find((x) => t >= l.at + x.s && t <= l.at + x.e);
+    const talk = w ? 0.35 + 0.65 * Math.abs(Math.sin((Math.PI * (t - l.at - w.s)) / Math.max(0.08, (w.e - w.s) / Math.max(1, Math.round((w.e - w.s) / 0.18))))) : 0.1;
+    return { talk, gesture: 0.6 };
+  }
+  return { talk: 0, gesture: 0 };
+}
+
+// ---------------- canvas cards in the 3D space ----------------
+const FONT = (w, px) => `${w} ${px}px ${FD}`;
+const SOLID = '#CBDDE8';   // machine bodies: light, but under the bloom threshold
+function card(wu, hu, px = 420, LW = 1000) {
+  const c = document.createElement('canvas'); c.width = Math.round(wu * px); c.height = Math.round(hu * px);
+  const g = c.getContext('2d'); const k = c.width / LW; g.setTransform(k, 0, 0, k, 0, 0);
+  const LH = Math.round((LW * hu) / wu); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(wu, hu), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false, depthTest: false }));
+  mesh.renderOrder = 10; mesh.visible = false; scene.add(mesh);
+  const frame = (title) => {
+    g.clearRect(0, 0, LW, LH);
+    g.fillStyle = rgba(C.panel, 0.94); g.beginPath(); g.roundRect(4, 4, LW - 8, LH - 8, 30); g.fill();
+    g.strokeStyle = rgba(C.accent, 0.35); g.lineWidth = 3; g.stroke();
+    if (title) { g.fillStyle = C.mute; g.font = FONT(700, 30); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(title, 40, 50); }
+  };
+  return { c, g, tex, mesh, frame, W: LW, H: LH };
+}
+// text that never overflows: the font shrinks until the text fits maxW
+function fitText(g, s, x, y, w, px, maxW, align = 'left') { let p = px; g.font = FONT(w, p); while (p > 16 && g.measureText(s).width > maxW) { p -= 1; g.font = FONT(w, p); } g.textAlign = align; g.fillText(s, x, y); }
+function rr(g, x, y, w, h, r, fill, stroke, lw = 3) { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } }
+// a pipe drawn along points up to share p, with dots flowing along it
+function pipe(g, pts, p, col, t, flow = true, dash = null, lw = 8) {
+  const segs = []; let total = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); total += d; }
+  let left = total * p; g.beginPath(); g.moveTo(...pts[0]);
+  for (let i = 1; i < pts.length && left > 0; i++) { const k = Math.min(1, left / segs[i - 1]); g.lineTo(lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)); left -= segs[i - 1]; }
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []); g.stroke();
+  if (flow && p >= 1) { g.strokeStyle = C.ink; g.lineWidth = lw * 0.45; g.setLineDash([3, 26]); g.lineDashOffset = -t * 70; g.stroke(); }
+  g.setLineDash([]); g.lineDashOffset = 0;
+}
+function building(g, x, y, w, h, floors, col = C.line) { // an outline with floor slabs
+  rr(g, x, y, w, h, 8, rgba(C.bg, 0.55), col, 4);
+  g.strokeStyle = col; g.lineWidth = 3; for (let i = 1; i < floors; i++) { const yy = y + (h * i) / floors; g.beginPath(); g.moveTo(x, yy); g.lineTo(x + w, yy); g.stroke(); }
+}
+function unit(g, x, y, w, h, on, label) { // an indoor unit; airflow lines under it when on
+  rr(g, x, y, w, h, 8, on ? C.accent : rgba(C.mute, 0.18), on ? C.accentSoft : C.line, 2);
+  if (label) { g.fillStyle = on ? C.bg : C.mute; g.font = FONT(700, 22); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, x + w / 2, y + h / 2 + 1); }
+}
+function airflow(g, x, y, w, t, a) { if (a <= 0) return; g.strokeStyle = rgba(C.accentSoft, 0.55 * a); g.lineWidth = 3; for (let i = 0; i < 3; i++) { const xx = x + w * (0.2 + 0.3 * i), d = ((t * 0.9 + i * 0.3) % 1); g.beginPath(); g.moveTo(xx, y + 6 + d * 30); g.lineTo(xx - 6, y + 18 + d * 30); g.stroke(); } }
+// the right column of a diagram card: a big word and a small line each, appearing on its word
+function items(g, list, t, x, y0, w, rowH) {
+  list.forEach((it, i) => {
+    const p = eo(seg(t, it.at - 0.1, it.at + 0.35)); if (p <= 0) return;
+    const y = y0 + i * rowH; g.globalAlpha = p; g.save(); g.translate((1 - p) * 30, 0);
+    g.fillStyle = C.accent; g.beginPath(); g.arc(x + 12, y + 24, 10, 0, 7); g.fill();
+    g.fillStyle = C.ink; g.textBaseline = 'middle'; fitText(g, it.big, x + 38, y + 24, 700, 36, w - 40);
+    g.fillStyle = C.mute; fitText(g, it.small, x + 38, y + 64, 400, 28, w - 40);
+    g.restore(); g.globalAlpha = 1;
+  });
+}
+
+// hook: a building and the owner's question, VRF or Chiller
+const cHook = card(4.4, 2.75);
+function drawHook(cd, t) {
+  const { g } = cd, H = S.hook.card; cd.frame(H.title);
+  building(g, 50, 110, 300, 470, 6); g.fillStyle = rgba(C.accent, 0.35);
+  for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) { if (hash(f * 7 + k) > 0.55) g.fillRect(80 + k * 66, 130 + f * 78, 40, 36); }
+  rr(g, 400, 110, 560, 120, 26, rgba(C.accent, 0.12), rgba(C.accent, 0.5), 3);
+  g.fillStyle = C.ink; g.textBaseline = 'middle'; fitText(g, H.question, 680, 172, 700, 42, 520, 'center');
+  H.options.forEach((o, i) => {
+    const q = eob(seg(t, H.optionsAt[i] - 0.1, H.optionsAt[i] + 0.3)); if (q <= 0) return;
+    const cx = 535 + i * 300, cy = 400; g.save(); g.translate(cx, cy); g.scale(q, q);
+    rr(g, -125, -70, 250, 140, 30, i ? rgba(C.ink, 0.1) : rgba(C.accent, 0.2), i ? C.ink : C.accent, 4);
+    g.fillStyle = i ? C.ink : C.accent; fitText(g, o, 0, 2, 700, 64, 220, 'center'); g.restore();
+  });
+  const qm = eob(seg(t, H.optionsAt[1] + 0.2, H.optionsAt[1] + 0.5)); if (qm > 0) { g.save(); g.translate(685, 400); g.scale(qm * (1 + 0.06 * Math.sin(t * 6)), qm * (1 + 0.06 * Math.sin(t * 6))); g.fillStyle = C.accent; g.font = FONT(700, 80); g.textAlign = 'center'; g.fillText('?', 0, 4); g.restore(); }
+  cd.tex.needsUpdate = true;
+}
+
+// VRF: an outdoor unit on the roof, one refrigerant pipe down a riser, indoor units on every floor switching on and
+// off by zone; no water loop
+const V = S.vrf, cVRF = card(5.2, 3.0);
+function drawVRF(cd, t) {
+  const { g } = cd; cd.frame(V.title);
+  const t0 = SC.action, bx = 60, by = 160, bw = 470, bh = 360, fl = 3, fh = bh / fl;
+  building(g, bx, by, bw, bh, fl);
+  // outdoor unit on the roof
+  const ou = eob(seg(t, t0 + 0.2, t0 + 0.6)); if (ou > 0) { g.save(); g.translate(420, 128); g.scale(ou, ou); rr(g, -60, -32, 120, 64, 10, SOLID, null); g.fillStyle = C.bg; g.beginPath(); g.arc(-22, 0, 22, 0, 7); g.fill(); g.strokeStyle = SOLID; g.lineWidth = 3; for (let k = 0; k < 3; k++) { const a = t * 8 + (k * 2 * Math.PI) / 3; g.beginPath(); g.moveTo(-22, 0); g.lineTo(-22 + Math.cos(a) * 18, Math.sin(a) * 18); g.stroke(); } g.fillStyle = C.bg; g.fillRect(14, -18, 34, 6); g.fillRect(14, -4, 34, 6); g.fillRect(14, 10, 34, 6); g.restore(); g.fillStyle = C.mute; g.textBaseline = 'middle'; fitText(g, V.labels.outdoor, 345, 128, 700, 26, 200, 'right'); }
+  // the refrigerant pipe: riser and one branch per floor
+  const pp = seg(t, t0 + 0.5, t0 + 1.6), rx = 470;
+  pipe(g, [[rx, 160], [rx, by + bh - 14]], pp, C.accent, t);
+  for (let f = 0; f < fl; f++) { const y = by + f * fh + 22; pipe(g, [[rx, y], [bx + 40, y]], seg(pp, 0.3 + f * 0.2, 0.6 + f * 0.2), C.accent, t, true, null, 6); }
+  if (pp > 0.5) { g.fillStyle = C.accent; g.textBaseline = 'middle'; fitText(g, V.labels.pipe, bx + bw, by + bh + 26, 700, 24, 220, 'right'); }
+  // indoor units: all on at first, then each zone on its own schedule
+  const zoneT = V.zonesAt;
+  for (let f = 0; f < fl; f++) for (let k = 0; k < 3; k++) {
+    const i = f * 3 + k, x = bx + 30 + k * 130, y = by + f * fh + 36, show = seg(t, t0 + 1.0 + i * 0.06, t0 + 1.3 + i * 0.06); if (show <= 0) continue;
+    const on = t < zoneT ? true : ((Math.floor((t - zoneT) * 1.3 + hash(i) * 4) + i) % 3) !== 0;
+    g.globalAlpha = show; unit(g, x, y, 100, 30, on); airflow(g, x, y + 30, 100, t, on ? 1 : 0); g.globalAlpha = 1;
+  }
+  if (seg(t, t0 + 1.4, t0 + 1.8) > 0) { g.fillStyle = C.mute; g.textBaseline = 'middle'; fitText(g, V.labels.indoor, bx, by + bh + 26, 700, 24, 200); }
+  // divider and the points as they are said
+  g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(575, 110); g.lineTo(575, cd.H - 40); g.stroke();
+  items(g, V.items, t, 600, 120, 370, 110);
+  cd.tex.needsUpdate = true;
+}
+
+// Chiller: the chiller in a plant room, chilled water up the risers to an AHU and FCUs, a cooling tower on the roof
+// on its own condenser water loop
+const CH2 = S.chiller, cCH = card(5.2, 3.0);
+function drawChiller(cd, t) {
+  const { g } = cd, Lb = CH2.labels; cd.frame(CH2.title);
+  const t0 = SC.result, bx = 60, by = 160, bw = 470, fl = 3, fh = 92, plantY = by + fl * fh;
+  building(g, bx, by, bw, fl * fh, fl);
+  // plant room with the chiller (lit when it is named)
+  const pr = seg(t, t0 + 0.1, t0 + 0.5), plantOn = t >= CH2.plantAt - 0.1;
+  g.globalAlpha = pr; rr(g, bx, plantY + 8, bw, 110, 8, plantOn ? rgba(C.accent, 0.14) : rgba(C.bg, 0.55), plantOn ? C.accent : C.line, plantOn ? 4 : 3);
+  rr(g, bx + 30, plantY + 32, 190, 70, 10, SOLID, null); g.fillStyle = C.bg; g.textBaseline = 'middle'; fitText(g, Lb.chiller, bx + 125, plantY + 68, 700, 30, 170, 'center');
+  g.fillStyle = plantOn ? C.accent : C.mute; fitText(g, Lb.plant, bx + bw - 14, plantY + 102, 700, 24, 200, 'right'); g.globalAlpha = 1;
+  // chilled water: supply and return risers, a branch per floor
+  const wp = seg(t, t0 + 0.4, t0 + 1.6), sx = 440, rx2 = 470;
+  pipe(g, [[bx + 220, plantY + 50], [sx, plantY + 50], [sx, by + 28]], wp, C.accent, t, true, null, 7);
+  pipe(g, [[bx + 220, plantY + 84], [rx2, plantY + 84], [rx2, by + 60]], wp, rgba(C.accent, 0.5), t, false, null, 7);
+  for (let f = 0; f < fl; f++) { const y = by + f * fh + 28; pipe(g, [[sx, y], [bx + 70, y]], seg(wp, 0.4 + f * 0.18, 0.7 + f * 0.18), C.accent, t, true, null, 5); }
+  if (t >= CH2.waterAt - 0.1) { g.fillStyle = C.accent; g.textBaseline = 'middle'; fitText(g, Lb.water, bx + 232, plantY + 28, 700, 22, 190); }
+  // AHU on the lowest floor, FCUs above
+  const ahu = eob(seg(t, CH2.ahuAt - 0.1, CH2.ahuAt + 0.3)); if (ahu > 0) { g.save(); g.translate(bx + 150, by + 2 * fh + 60); g.scale(ahu, ahu); unit(g, -80, -22, 160, 44, true, Lb.ahu); g.restore(); }
+  const fcu = seg(t, CH2.fcuAt - 0.1, CH2.fcuAt + 0.3);
+  if (fcu > 0) for (let f = 0; f < 2; f++) for (let k = 0; k < 3; k++) { const x = bx + 40 + k * 120, y = by + f * fh + 42; g.globalAlpha = fcu; unit(g, x, y, 90, 30, true, Lb.fcu); airflow(g, x, y + 30, 90, t, 1); g.globalAlpha = 1; }
+  // cooling tower on the roof and its condenser water loop (dashed), shown when it is named
+  const tw = eob(seg(t, CH2.towerAt - 0.1, CH2.towerAt + 0.35));
+  if (tw > 0) {
+    g.save(); g.translate(350, 118); g.scale(tw, tw);
+    g.fillStyle = SOLID; g.beginPath(); g.moveTo(-50, 36); g.lineTo(50, 36); g.lineTo(38, -30); g.lineTo(-38, -30); g.closePath(); g.fill();
+    g.fillStyle = C.bg; g.fillRect(-30, -40, 60, 10); g.strokeStyle = C.bg; g.lineWidth = 3; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(-36 + k * 6, 0 + k * 8); g.lineTo(36 - k * 6, 0 + k * 8); g.stroke(); }
+    g.restore();
+    pipe(g, [[bx + 30, plantY + 40], [bx + 12, plantY + 40], [bx + 12, 118], [300, 118]], seg(t, CH2.towerAt, CH2.towerAt + 1.0), C.mute, t, false, [14, 12], 4);
+    g.fillStyle = C.mute; g.textBaseline = 'middle'; fitText(g, Lb.tower, 210, 118, 700, 24, 140, 'right');
+  }
+  g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(575, 110); g.lineTo(575, cd.H - 40); g.stroke();
+  items(g, CH2.items, t, 600, 110, 370, 92);
+  cd.tex.needsUpdate = true;
+}
+
+// the four things to weigh: small cards, one visual each, drawn in a 640-wide logical space
+const FEAT = S.features.map((f) => ({ ...f, t0: f.at - 0.15, cd: card(2.9, 2.2, 440, 640) }));
+function drawFeature(f, t) {
+  const cd = f.cd, { g } = cd; cd.frame();
+  g.fillStyle = C.ink; g.textBaseline = 'middle'; fitText(g, f.title, 40, 52, 700, 44, 560);
+  const lt = t - f.t0, x0 = 30, y0 = 110, w = cd.W - 60, h = cd.H - 140, v = f.visual;
+  if (v === 'size') { // a mid-size and a large building rising
+    const p1 = eo(seg(lt, 0, 0.6)), p2 = eo(seg(lt, 0.3, 1.1));
+    const b = (x, bw, floors, p, lab) => { const fh = 30, bh = floors * fh * p; building(g, x, y0 + h - 40 - bh, bw, Math.max(4, bh), Math.max(1, Math.round(floors * p)), C.accent); g.fillStyle = C.mute; fitText(g, lab, x + bw / 2, y0 + h - 12, 700, 28, bw + 60, 'center'); };
+    b(x0 + 70, 150, 4, p1, 'vừa'); b(x0 + 330, 180, 9, p2, 'lớn');
+  }
+  if (v === 'zones') { // rooms lighting up at different times
+    const cols = 4, rows = 3, gap = 12, cw = (w - gap * (cols - 1)) / cols, ch = (h - 10 - gap * (rows - 1)) / rows;
+    for (let i = 0; i < cols * rows; i++) { const on = ((Math.floor(lt * 1.6 + hash(i) * 5) + i) % 3) !== 0 && lt > 0.2; rr(g, x0 + (i % cols) * (cw + gap), y0 + Math.floor(i / cols) * (ch + gap), cw, ch, 10, on ? rgba(C.accent, 0.75) : rgba(C.bg, 0.8), on ? C.accentSoft : C.line, 2); }
+  }
+  if (v === 'plant') { // a plant room outline with a machine and pipes, drawn in
+    const p = eo(seg(lt, 0, 0.8)); g.setLineDash([16, 10]); rr(g, x0 + 20, y0 + 20, w - 40, h - 40, 14, null, rgba(C.accent, p), 4); g.setLineDash([]);
+    if (p > 0.5) { rr(g, x0 + 70, y0 + 90, 200, 120, 12, SOLID, null); g.fillStyle = C.bg; g.beginPath(); g.arc(x0 + 130, y0 + 150, 30, 0, 7); g.fill(); pipe(g, [[x0 + 270, y0 + 120], [x0 + 470, y0 + 120]], seg(lt, 0.5, 1.0), C.accent, t, true, null, 10); pipe(g, [[x0 + 270, y0 + 180], [x0 + 470, y0 + 180]], seg(lt, 0.6, 1.1), rgba(C.accent, 0.5), t, false, null, 10); }
+  }
+  if (v === 'team') { // three people and a wrench
+    for (let i = 0; i < 3; i++) { const q = eob(seg(lt, i * 0.15, i * 0.15 + 0.35)); if (q <= 0) continue; const cx = x0 + 110 + i * 150, cy = y0 + 120; g.save(); g.translate(cx, cy); g.scale(q, q); g.fillStyle = i === 1 ? C.accent : SOLID; g.beginPath(); g.arc(0, -40, 34, 0, 7); g.fill(); g.beginPath(); g.roundRect(-55, 4, 110, 110, [50, 50, 14, 14]); g.fill(); g.restore(); }
+    const q = eob(seg(lt, 0.6, 1.0)); if (q > 0) { g.save(); g.translate(x0 + w - 70, y0 + 50); g.rotate(-0.6 + 0.15 * Math.sin(t * 3)); g.scale(q, q); g.fillStyle = C.accent; g.fillRect(-8, -10, 16, 90); g.beginPath(); g.arc(0, -22, 26, 0, 7); g.fill(); g.fillStyle = rgba(C.panel, 1); g.fillRect(-9, -52, 18, 32); g.restore(); }
+  }
+  cd.tex.needsUpdate = true;
+}
+
+// recap: two columns, each appearing on its word
+const RC = S.recap, cRecap = card(5.0, 2.9);
+function drawRecap(cd, t) {
+  const { g } = cd; cd.frame('tóm lại');
+  g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(cd.W / 2, 110); g.lineTo(cd.W / 2, cd.H - 40); g.stroke();
+  RC.cols.forEach((col, i) => {
+    const p = eo(seg(t, col.at - 0.1, col.at + 0.4)); if (p <= 0) return;
+    const x = 50 + i * (cd.W / 2); g.globalAlpha = p; g.save(); g.translate(0, (1 - p) * 30);
+    g.fillStyle = C.accent; g.textBaseline = 'middle'; fitText(g, col.title, x, 160, 700, 76, cd.W / 2 - 90);
+    col.items.forEach((s, k) => { const q = eo(seg(t, col.at + 0.25 + k * 0.35, col.at + 0.55 + k * 0.35)); g.globalAlpha = p * q; g.fillStyle = C.accent; g.beginPath(); g.arc(x + 12, 270 + k * 100, 10, 0, 7); g.fill(); g.fillStyle = C.ink; fitText(g, s, x + 40, 270 + k * 100, 700, 38, cd.W / 2 - 110); });
+    g.restore(); g.globalAlpha = 1;
+  });
+  cd.tex.needsUpdate = true;
+}
+
+// ---------------- DOM overlays ----------------
+const hl = document.getElementById('hl'), sym = document.getElementById('sym'), title = document.getElementById('title'), endEl = document.getElementById('end'), cta = document.getElementById('cta'), ripple = document.getElementById('ripple');
+sym.src = BR.logo.symbol; endEl.querySelector('img').src = BR.logo.dark;
+title.innerHTML = `${S.reveal.title[0]}<b>${S.reveal.title[1]}</b>`;
+endEl.querySelector('p').innerHTML = `${BR.tagline[0]}<b>${BR.tagline[1] || ''}</b>`;
+cta.textContent = BR.cta;
+document.getElementById('draft').textContent = BR.draftNote; document.getElementById('ainote').textContent = BR.aiNote;
+let hlKey = '';
+// headline {line, words?, from?, acc}: word i appears on the time of word (from + i) of the line
+function headline(h, t) {
+  const l = VO[h.line], words = h.words ? h.words.split(' ') : l.text.split(' '), f = h.from || 0, times = words.map((_, i) => l.at + l.words[Math.min(f + i, l.words.length - 1)].s);
+  const k = h.line + '|' + words.join('|'); if (k !== hlKey) { hl.innerHTML = words.map((w, i) => `<span class="${(h.acc || []).includes(i) ? 'acc' : ''}">${w}</span>`).join(' '); hlKey = k; }
+  [...hl.children].forEach((s, i) => { const p = eo(seg(t, times[i] - 0.05, times[i] + 0.25)); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 30}px) scale(${0.9 + 0.1 * p})`; s.style.filter = `blur(${(1 - p) * 8}px)`; });
+}
+const pickHL = (list, t) => list.reduce((cur, h) => (t >= VO[h.line].at - 0.15 ? h : cur), list[0]);
+
+// ---------------- sound cues ----------------
+cue(SC.reveal - 0.1, 'reverse-swell', -14); bots.forEach((_, i) => cue(SC.reveal + 0.15 + i * 0.1, 'ui-pop', -15)); cue(SC.reveal + 0.6, 'whoosh-fast-a', -12);
+cue(DROP, 'bass-drop-hit', -6); cue(DROP, 'logo-shimmer', -13); cue(DROP - 0.02, 'shockwave-boom', -14);
+S.hook.card.optionsAt.forEach((a) => cue(a, 'ui-pop', -16));
+cue(SC.action - 0.2, 'whoosh-fast-b', -14); cue(SC.action + 0.2, 'card-flip', -16); V.items.forEach((it) => cue(it.at, 'ui-pop', -18));
+cue(SC.result - 0.2, 'whoosh-fast-a', -13); cue(SC.result + 0.2, 'card-flip', -16); CH2.items.forEach((it) => cue(it.at, 'ui-pop', -18));
+FEAT.forEach((f) => { cue(f.t0, 'card-flip', -14); cue(f.t0 + 0.05, 'ui-pop', -18); });
+cue(SC.benefits - 0.2, 'whoosh-fast-b', -13); RC.cols.forEach((c) => cue(c.at, 'ui-pop', -14));
+cue(SC.end, 'whoosh-fast-a', -12); cue(SC.end + 0.3, 'logo-shimmer', -12);
+cue(S.end.click, 'ui-pop', -10); cue(S.end.click + 0.05, 'window-chime', -18);
+
+// ---------------- the film ----------------
+function place(obj, x, y, z, s = 1, ry = 0) { obj.position.set(x, y, z); obj.scale.setScalar(s); obj.rotation.set(0, ry, 0); }
+function showCard(cd, x, y, z, ry, p, s = 1) { cd.mesh.visible = p > 0.001; cd.mesh.position.set(x + (1 - p) * 1.2, y - (1 - p) * 0.3, z); cd.mesh.rotation.set(0, ry, 0); cd.mesh.scale.setScalar(s * (0.85 + 0.15 * p)); cd.mesh.material.opacity = p; }
+const upd = (t, o) => hero.update(t, { ...speech(t), ...o });
+const proj = new THREE.Vector3();
+
+function frame(t) {
+  ST.idle(t);
+  [cHook, cVRF, cCH, cRecap, ...FEAT.map((f) => f.cd)].forEach((c) => (c.mesh.visible = false));
+  bots.forEach((b) => (b.visible = false));
+  hero.root.visible = true; props.forEach((p) => (p.m.visible = true));
+  let bloomK = 0.38;
+  hl.style.opacity = 1; sym.style.opacity = 0; title.style.opacity = 0; endEl.style.opacity = 0; cta.style.opacity = 0; ripple.style.opacity = 0;
+
+  if (t < SC.reveal) { // ---- hook: the owner's question
+    const L = LAYOUT.hook; camAt(L, 0, t * 0.12);
+    place(hero.root, ...L.hero);
+    upd(t, { expr: t < 1.2 ? 'neutral' : 'curious', look: 0.7, tilt: -0.05 });
+    drawHook(cHook, t); showCard(cHook, ...L.card, eo(seg(t, 0.2, 0.8)), L.cs);
+    headline(S.hook.headline, t);
+  } else if (t < SC.action) { // ---- reveal: mini bots burst out and ring the DSCons symbol on the drop; the topic title
+    const lt = t - SC.reveal, L = LAYOUT.reveal; camAt(L);
+    hl.style.opacity = 1 - seg(t, SC.reveal, SC.reveal + 0.3); headline(S.hook.headline, t);
+    const side = eio(seg(lt, 0, 0.6)), hx = lerp(L.hx[0], L.hx[1], side), hs = lerp(L.hs[0], L.hs[1], side);
+    place(hero.root, hx, L.hy, 0.3, hs, 0.5);
+    upd(t, { expr: t < DROP ? 'surprised' : 'happy', look: 0.9, wave: t > DROP + 0.2 && t < DROP + 2.2 ? 1 : 0 });
+    const lock = eio(seg(t, SC.reveal + 0.6, DROP)), topY = L.hy + hero.height * hs * 0.5 + 0.35;
+    bots.forEach((b, i) => {
+      const tb = SC.reveal + 0.15 + i * 0.1; b.visible = t > tb;
+      const a0 = Math.atan2(RING[i].y, RING[i].x), R2 = 1.0 + (1 - lock) * 1.2, ang = a0 + (1 - lock) * 7;
+      const out = eo(seg(t, tb, tb + 0.55)), sx = hx + (i - (NB - 1) / 2) * 0.35;
+      b.position.set(lerp(sx, Math.cos(ang) * R2 * 1.3, out), lerp(topY, L.markY + Math.sin(ang) * R2 * 1.3, out), (1 - lock) * 1.2 * out);
+      b.scale.setScalar(1.3 * 0.95 * Math.max(0.2, out)); b.rotation.set(0, Math.sin((1 - lock) * 6) * 0.6 + (lock >= 1 ? Math.sin(t * 2 + i) * 0.25 : 0), 0);
+    });
+    proj.set(0, L.markY, 0).project(cam);
+    sym.style.left = `${((proj.x + 1) / 2) * ST.W}px`; sym.style.top = `${((1 - proj.y) / 2) * ST.H}px`;
+    const s = eob(seg(t, DROP - 0.1, DROP + 0.35)); sym.style.opacity = Math.min(1, seg(t, DROP - 0.1, DROP + 0.2)); sym.style.transform = `translate(-50%,-50%) scale(${Math.max(0.01, s)})`;
+    title.style.opacity = eo(seg(t, DROP + 0.2, DROP + 0.7));
+    bloomK = 0.38 + 0.9 * Math.exp(-Math.max(0, t - DROP) * 4) * (t > DROP ? 1 : 0);
+  } else if (t < SC.result) { // ---- VRF
+    const lt = t - SC.action, L = LAYOUT.diagram; camAt(L, 0, lt * 0.04);
+    place(hero.root, ...L.hero);
+    upd(t, { expr: t < V.zonesAt ? 'curious' : 'happy', look: 0.6 });
+    drawVRF(cVRF, t); showCard(cVRF, ...L.card, eo(seg(t, SC.action, SC.action + 0.5)), L.cs);
+    headline(pickHL(V.headlines, t), t);
+  } else if (t < SC.features) { // ---- Chiller
+    const lt = t - SC.result, L = LAYOUT.diagram; camAt(L, 0, lt * 0.04);
+    place(hero.root, ...L.hero);
+    upd(t, { expr: t < CH2.ahuAt ? 'focus' : t < CH2.towerAt ? 'happy' : 'wink', look: 0.6 });
+    drawChiller(cCH, t); showCard(cCH, ...L.card, eo(seg(t, SC.result, SC.result + 0.5)), L.cs);
+    headline(pickHL(CH2.headlines, t), t);
+  } else if (t < SC.benefits) { // ---- the four things to weigh; a mini bot waits at each slot and hops
+    const lt = t - SC.features, L = LAYOUT.features; camAt(L, lt * 0.05);
+    place(hero.root, ...L.hero);
+    const last = FEAT[FEAT.length - 1];
+    upd(t, { expr: t < FEAT[0].t0 ? 'curious' : t < last.t0 + 0.8 ? 'happy' : 'wink', look: 0.9 });
+    FEAT.forEach((f, i) => {
+      const bi = Math.min(i, NB - 1), next = FEAT[NB], mine = i < NB - 1 || (i === NB - 1 ? !next || t < next.t0 : t >= f.t0);
+      if (mine) { const bb = bots[bi], hop = Math.max(0, Math.sin(Math.min(1, seg(t, f.t0, f.t0 + 0.35)) * Math.PI)) * 0.35; bb.visible = true; bb.position.set(L.pos4[i][0] + L.bot[0], L.pos4[i][1] + L.bot[1] + hop + Math.sin(t * 3 + i) * 0.04, 0.8); bb.scale.setScalar(L.bs); bb.rotation.set(0, Math.sin(t * 2 + i) * 0.3, 0); }
+      const p = eob(seg(t, f.t0, f.t0 + 0.4)); if (p <= 0) return;
+      drawFeature(f, t); showCard(f.cd, L.pos4[i][0] + L.off[0], L.pos4[i][1] + L.off[1], 0.5, -0.06, Math.min(1, p), L.cs);
+    });
+    headline(S.featuresHeadline, t);
+  } else if (t < SC.end) { // ---- recap
+    const L = LAYOUT.recap; camAt(L);
+    place(hero.root, ...L.hero);
+    upd(t, { expr: t < RC.cols[1].at ? 'happy' : 'wink', look: 0.6 });
+    drawRecap(cRecap, t); showCard(cRecap, ...L.card, eo(seg(t, SC.benefits, SC.benefits + 0.45)), L.cs);
+    headline(RC.headline, t);
+  } else { // ---- end: the official logo, the question back, the button
+    const lt = t - SC.end, L = LAYOUT.end; camAt(L);
+    props[0].m.visible = props[4].m.visible = false;
+    hl.style.opacity = 0;
+    place(hero.root, ...L.hero);
+    upd(t, { expr: t > S.end.click ? 'wink' : 'happy', wave: lt > 0.6 && lt < 3.2 ? 1 : 0, look: -0.5 });
+    endEl.style.opacity = eo(seg(lt, 0.3, 0.9));
+    const c2 = eob(seg(t, S.end.cta, S.end.cta + 0.4)); cta.style.opacity = Math.min(1, c2); cta.style.transform = `translateX(-50%) scale(${Math.max(0.01, c2) * (t > S.end.click && t < S.end.click + 0.15 ? 0.94 : 1)})`;
+    const r = seg(t, S.end.click, S.end.click + 0.8); if (r > 0 && r < 1) { ripple.style.opacity = 1 - r; ripple.style.width = ripple.style.height = `${60 + r * 460}px`; }
+    bloomK = 0.38 + 0.5 * Math.exp(-lt * 3);
+  }
+  document.body.style.opacity = Math.min(seg(t, 0, 0.3), 1 - seg(t, S.duration - 0.7, S.duration));
+  bloom.strength = bloomK;
+  composer.render();
+}
+
+EVENTS.sort((a, b) => a.t - b.t); window.EVENTS = EVENTS;
+window.renderFrame = frame;
+const imgs = [sym, endEl.querySelector('img')].map((im) => (im.complete && im.naturalWidth ? 1 : new Promise((r) => { im.onload = im.onerror = r; })));
+Promise.all([...['700 76px', '700 44px', '400 22px', '700 36px', '400 28px'].map((f) => document.fonts.load(`${f} ${FD}`, 'VRF Chiller ĐƯỜNG ống')), ...imgs])
+  .then(() => { frame(0); window.READY = true; });
+</script>
+</body></html>

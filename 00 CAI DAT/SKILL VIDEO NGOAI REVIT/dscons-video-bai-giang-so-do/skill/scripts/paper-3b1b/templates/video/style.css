@@ -1,0 +1,43 @@
+/* D9 DSCons: the 3b1b engine restyled as a light engineering drawing: #EBF5FA drawing paper with a faint #005082 grid,
+   Arial (DSCons brand font), #005082 lines, #64C8DC only for large fills (water, flow). */
+:root {
+  --bg: #EBF5FA; --ink: #1d2a33; --ink2: #33434f; --mute: #5b6b76; --line: #9fb8c8;
+  --blue: #005082; --teal: #005082; --yellow: #005082; --gold: #8a5a00; --red: #b3261e; --green: #005082; --purple: #005082; --pink: #b3261e;
+  --serif: Arial, 'Helvetica Neue', Helvetica, sans-serif; --mono: Consolas, 'Courier New', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--ink); font-family: var(--serif);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(0, 80, 130, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 80, 130, .10) 1px, transparent 1px),
+    linear-gradient(rgba(0, 80, 130, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 80, 130, .045) 1px, transparent 1px);
+  background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px; }
+.scene { position: absolute; inset: 0; }
+.abs { position: absolute; white-space: nowrap; }
+.c { transform-origin: 50% 50%; }
+.t { font: 400 42px/1.2 var(--serif); white-space: nowrap; }
+.title { font: 700 56px/1.15 var(--serif); white-space: nowrap; }
+.huge { font: 700 96px/1.05 var(--serif); white-space: nowrap; }
+.lbl { font: 400 32px/1.2 var(--serif); color: var(--ink2); white-space: nowrap; }
+.small { font: 400 24px/1.25 var(--serif); color: var(--mute); white-space: nowrap; }
+.it { font-style: italic; }
+.mono { font-family: var(--mono); }
+.box { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap;
+  border: 3px solid #005082; background: #ffffff; border-radius: 10px; font: 400 32px/1.15 var(--serif); color: var(--ink); }
+.katex { font-size: 1em; color: inherit; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+svg text { font-family: var(--serif); fill: var(--ink2); }
+#wm { position: absolute; right: 44px; bottom: 26px; font: 400 26px var(--serif); color: var(--mute); z-index: 60; }
+#wm:empty { display: none; }
+/* captions, draft tag, logo (the overlay scene in scenes.js) */
+.cap { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); max-width: 1640px; padding: 12px 28px;
+  background: #ffffff; border: 2px solid #005082; border-radius: 10px; font: 400 34px/1.3 var(--serif); color: #1d2a33;
+  text-align: center; white-space: normal; }
+.draft { position: absolute; left: 40px; top: 30px; padding: 6px 14px; border: 2px dashed #b3261e; border-radius: 6px;
+  font: 700 22px/1.2 var(--serif); color: #b3261e; background: #ffffff; }
+.logo { position: absolute; right: 40px; top: 28px; height: 50px; }
+.note { font: 400 22px/1.25 var(--serif); color: var(--mute); white-space: nowrap; }

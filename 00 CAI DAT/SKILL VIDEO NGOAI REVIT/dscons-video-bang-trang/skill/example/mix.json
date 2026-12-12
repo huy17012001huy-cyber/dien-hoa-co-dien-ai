@@ -1,0 +1,39 @@
+{
+ "duration": 58.233,
+ "voice": "audio/vo.wav",
+ "sfx_dir": "audio/sfx",
+ "cues": [
+  {
+   "sound": "audio/sfx/whoosh-ngan.wav",
+   "t": 0.0,
+   "db": -12
+  },
+  {
+   "sound": "audio/sfx/cang-thang.wav",
+   "t": 23.82,
+   "db": -12
+  },
+  {
+   "sound": "audio/sfx/whoosh-ngan.wav",
+   "t": 30.6,
+   "db": -12
+  },
+  {
+   "sound": "audio/sfx/ding.wav",
+   "t": 47.6,
+   "db": -11
+  }
+ ],
+ "music": {
+  "volume": 0.16,
+  "duck": true,
+  "beds": [
+   {
+    "file": "audio/music/bed.wav",
+    "from": 0,
+    "fade_in": 1.5,
+    "fade_out": 3
+   }
+  ]
+ }
+}
