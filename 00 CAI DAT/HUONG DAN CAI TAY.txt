@@ -40,8 +40,8 @@ Thường anh chị chỉ cần chép đoạn trong "LOI NHAC CAI PHAN MEM.txt" 
 
    Tài liệu khóa không kèm gói giọng, bộ skill cũng không tự tải. Cài xong, anh chị chạy thử VieNeu một lần theo trang đó để nó lấy mô hình giọng về máy. Lệnh kiểm máy ở bước 4 chỉ báo giọng đã có hay chưa (dòng "VieNeu voice"). Chưa có giọng thì các bước khác vẫn làm được (dựng hình, nhạc nền, ghép video), chỉ chưa có lời đọc.
 
-6. Kiểm máy và đo thời gian (bài 3.7): mở dự án trong công cụ AI và nói "kiểm máy giúp tôi". AI dùng skill dscons-kiem-may, ghi bảng ước tính vào thư mục 02 SAN PHAM. Tự chạy thì dùng lệnh:
+6. Khi đã có mô hình thật, nhờ AI đo thời gian dựng trên đúng tệp model-color.glb của dự án. Xác nhận đường dẫn trước khi đo. Nếu tự chạy, thay đường dẫn trong lệnh dưới đây bằng tệp của anh chị.
 
-   python ".claude\skills\dscons-kiem-may\scripts\kiem_may.py"
+   python ".claude\skills\dscons-kiem-may\scripts\kiem_may.py" --glb "đường dẫn đầy đủ tới model-color.glb"
 
    Dùng Codex hoặc Antigravity thì thay ".claude\skills" bằng ".agents\skills" (hai bộ giống nhau về việc làm).

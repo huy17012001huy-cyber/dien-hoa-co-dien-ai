@@ -1,7 +1,0 @@
-/* DSCons D10 bản 2: hình minh họa vẽ chi tiết hơn nên được đặt to, gần hết chiều ngang khung */
-.illus { left: 50px; top: 290px; width: 980px; height: 680px; object-fit: contain; }
-.illus-note { left: auto; right: 150px; top: 228px; }
-.howto-art { left: 120px; top: 410px; width: 840px; height: 650px; object-fit: contain; }
-.howto-note { left: auto; right: 150px; top: 1030px; }
-.polaroid { left: 290px; top: 815px; width: 500px; }
-.polaroid img { height: 440px; }

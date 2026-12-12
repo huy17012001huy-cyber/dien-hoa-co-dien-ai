@@ -1,0 +1,20 @@
+{
+  "style": "robot-giai-thich",
+  "title": "Gió giải đáp",
+  "ratio": "16:9",
+  "bpm": 96,
+  "scenes": [
+    {
+      "seconds": 3.75,
+      "heading": "Bơm có đang chạy?",
+      "text": "Trước tiên, nhìn vào tín hiệu trạng thái của bơm.",
+      "answer": "Trạng thái chạy"
+    },
+    {
+      "seconds": 3.75,
+      "heading": "Nước có đang chảy?",
+      "text": "Muốn biết lượng nước đi qua ống, hãy xem lưu lượng.",
+      "answer": "Xem lưu lượng"
+    }
+  ]
+}

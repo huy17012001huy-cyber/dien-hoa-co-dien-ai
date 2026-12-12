@@ -290,10 +290,10 @@ def luu_y(ch, pm, goc):
             out.append(f'Ổ {o} chỉ còn {d["trong_gb"]} GB trống: video và khung ảnh chiếm nhiều chỗ.')
     thieu = [ten for ten, ok, _ in pm if not ok and ten != 'Giọng VieNeu']
     if thieu:
-        out.append('Còn thiếu: ' + ', '.join(thieu) + '. Nhờ AI cài theo bài 2.1 (hoặc tệp "00 CAI DAT\\HUONG DAN CAI TAY.txt"). '
+        out.append('Còn thiếu: ' + ', '.join(thieu) + '. Nhờ AI cài bằng dscons-cai-dat (hoặc tệp "00 CAI DAT\\HUONG DAN CAI TAY.txt"). '
                    'Skill kiểm máy không tự cài.')
     if not next((ok for ten, ok, _ in pm if ten == 'Giọng VieNeu'), False):
-        out.append('Chưa có giọng VieNeu: chỉ cần khi làm giọng đọc (phần 8), anh chị tự cài theo trang GitHub của VieNeu.')
+        out.append('Chưa có giọng VieNeu: chỉ cần khi làm giọng đọc (tùy chọn), anh chị tự cài theo trang GitHub của VieNeu.')
     out.append('Khi dựng: lưu việc đang mở, mỗi lúc một việc nặng, Blender chạy với --gpu-backend opengl, thử một khung trước.')
     return out
 

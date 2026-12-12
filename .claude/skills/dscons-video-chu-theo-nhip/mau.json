@@ -1,0 +1,20 @@
+{
+  "style": "chu-theo-nhip",
+  "title": "Trước khi gửi bản vẽ",
+  "ratio": "9:16",
+  "bpm": 96,
+  "scenes": [
+    {
+      "seconds": 3.75,
+      "heading": "Đúng phiên bản",
+      "text": "Kiểm tra mã và ngày phát hành.",
+      "tag": "BƯỚC 01"
+    },
+    {
+      "seconds": 3.75,
+      "heading": "Đúng người nhận",
+      "text": "Đối chiếu danh sách người được nhận bản vẽ.",
+      "tag": "BƯỚC 02"
+    }
+  ]
+}

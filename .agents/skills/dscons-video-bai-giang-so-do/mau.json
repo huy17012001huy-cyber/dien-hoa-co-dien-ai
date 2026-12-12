@@ -1,0 +1,29 @@
+{
+  "style": "bai-giang-so-do",
+  "title": "Cấp nước gián tiếp",
+  "ratio": "16:9",
+  "bpm": 96,
+  "scenes": [
+    {
+      "seconds": 3.75,
+      "heading": "Nước đi đâu?",
+      "text": "Máy bơm chuyển nước từ bể ngầm lên bể mái.",
+      "nodes": [
+        "Bể ngầm",
+        "Máy bơm",
+        "Bể mái"
+      ]
+    },
+    {
+      "seconds": 3.75,
+      "heading": "Từ mái xuống tầng",
+      "text": "Nước theo ống đứng đến nhánh cấp nước từng tầng.",
+      "nodes": [
+        "Bể mái",
+        "Ống đứng",
+        "Nhánh tầng",
+        "Thiết bị"
+      ]
+    }
+  ]
+}

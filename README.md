@@ -1,24 +1,22 @@
 # Diễn họa Cơ Điện bằng AI: tài liệu khóa học của DSCons
 
-Đây là thư mục dự án cho cả khóa: lời nhắc cài phần mềm, add-in lấy màu cho Revit, 9 skill cho Claude Code, Codex,
+Đây là thư mục dự án cho cả khóa: lời nhắc cài phần mềm, add-in lấy màu cho Revit, 19 skill cho Claude Code, Codex,
 Antigravity, và các thư mục trống để anh chị bỏ mô hình, lưu sản phẩm.
 
-## Tải về máy
+## Mở bản độc lập
 
-Mở cửa sổ lệnh ở chỗ muốn để thư mục khóa, nên là chỗ có đường dẫn ngắn và ổ còn trống nhiều (ví dụ `D:\HOC`),
-vì vài tệp trong bộ skill nằm sâu, Windows không nhận đường dẫn quá dài. Gõ:
+Giải nén trọn thư mục vào một đường dẫn ngắn, ví dụ `D:\HOC`. Muốn thử ngay video ngoài Revit, mở `00 CAI DAT/SKILL VIDEO NGOAI REVIT/HUONG-DAN-CAI.html`. Có 5 kiểu của khóa học và 3 kiểu mở rộng.
 
-```
+
+## Bắt đầu
+
+Nếu tải bằng Git, mở cửa sổ lệnh ở thư mục muốn lưu và chạy:
+
+```text
 git clone https://github.com/huy17012001huy-cyber/dien-hoa-co-dien-ai.git "DIEN HOA CO DIEN BANG AI"
 ```
 
-Git báo "Filename too long" thì gõ `git config --global core.longpaths true` rồi tải lại, hoặc tải vào chỗ có đường
-dẫn ngắn hơn.
-
-Khi DSCons cập nhật tài liệu, vào thư mục đó gõ `git pull`. Mô hình, ảnh, video anh chị bỏ vào `01 CHUAN BI` và
-`02 SAN PHAM` không bị Git đụng tới.
-
-## Bắt đầu
+Trước hết, nhờ AI kiểm máy để chọn dạng sản phẩm. Khi cần cài đặt, dùng lời nhắc trong `00 CAI DAT/LOI NHAC CAI PHAN MEM.txt`. Whisper chỉ dùng khi lấy phụ đề từ bản ghi.
 
 1. Mở thư mục `DIEN HOA CO DIEN BANG AI` làm dự án trong công cụ AI (Claude Code, Codex hoặc Antigravity).
 2. Mở `DOC TRUOC.html` bằng trình duyệt và làm theo thứ tự trong đó.

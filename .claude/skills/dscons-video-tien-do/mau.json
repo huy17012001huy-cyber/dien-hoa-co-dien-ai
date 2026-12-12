@@ -1,0 +1,26 @@
+{
+  "style": "tien-do",
+  "title": "Ví dụ tiến độ tầng 3",
+  "ratio": "16:9",
+  "bpm": 96,
+  "scenes": [
+    {
+      "seconds": 3.75,
+      "heading": "Ống gió",
+      "text": "Ví dụ minh họa cho cách theo dõi mét ống gió đã lắp.",
+      "done": 72,
+      "total": 120,
+      "unit": "m",
+      "tag": "Đợt 1"
+    },
+    {
+      "seconds": 3.75,
+      "heading": "Ống gió",
+      "text": "Cùng một phạm vi, khối lượng đã lắp tăng thêm 30 mét.",
+      "done": 102,
+      "total": 120,
+      "unit": "m",
+      "tag": "Đợt 2"
+    }
+  ]
+}

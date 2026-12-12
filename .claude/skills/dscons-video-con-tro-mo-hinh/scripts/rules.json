@@ -1,0 +1,41 @@
+{
+  "_help": "Edit this file for a different model. Rules are tried top to bottom on the Revit family/type name of each FBX node; the first regex that matches decides the system. null = do not draw. Systems used by the film: air, chw, water, drain, fire, elec (add your own and list them in assets/page/config.js). Labels give a readable name to equipment and pipes.",
+  "rules": [
+    ["Insulation", null],
+    ["Compound Ceiling|Ceiling - 10mm", null],
+    ["Conduit|Hop noi|Junction Box|Lighting|Downlight|Cable Tray|E_Channel|Switch|TSO|TuDien", "elec"],
+    ["Spinkler|Sprinkler|Fire Box|Back Steel|Steel_.*HoaPhat|Galvanized", "fire"],
+    ["VAC_|C_Nipple", "chw"],
+    ["uPVC|Floor Drain|Siphon|Toilet|Lavabo|Sink|Basin|Shower", "drain"],
+    ["FCU", "air"],
+    ["Duct|REC|ROD|RAG|SAG|EAG|SEAG|Silencer|VCD|Fan|Chụp hút", "air"],
+    ["PPR|PP-R|BinhNongLanh|Van góc", "water"]
+  ],
+  "labels": [
+    ["Fire Box", "Tủ chữa cháy"],
+    ["BinhNongLanh", "Bình nóng lạnh"],
+    ["TuDien", "Tủ điện"],
+    ["Fan", "Quạt hút"],
+    ["Chụp hút", "Chụp hút bếp"],
+    ["Silencer", "Hộp tiêu âm"],
+    ["Spinkler", "Sprinkler"],
+    ["Downlight", "Đèn downlight"],
+    ["Toilet", "Bồn cầu"],
+    ["Lavabo", "Lavabo"],
+    ["Cable Tray", "Máng cáp"],
+    ["RAG|SAG|EAG|SEAG", "Miệng gió"],
+    ["Rectangular Duct", "Ống gió"],
+    ["PPR Pipe", "Ống cấp PPR"],
+    ["uPVC Pipe", "Ống thoát uPVC"],
+    ["Back Steel Pipe", "Ống PCCC"],
+    ["Gate Valve", "Van cổng"],
+    ["Motor valve", "Van điện"],
+    ["Conduit", "Ống luồn dây"]
+  ],
+  "fcu_pattern": "(FCU-\\d+)",
+  "links": {
+    "ARC": ["ARC", "ARCH", "ARCHI", "ARCHITECTURE", "KT", "KIENTRUC", "KIEN TRUC"],
+    "STR": ["STR", "STRUCT", "STRUCTURE", "KC", "KETCAU", "KET CAU"],
+    "SKIP": []
+  }
+}

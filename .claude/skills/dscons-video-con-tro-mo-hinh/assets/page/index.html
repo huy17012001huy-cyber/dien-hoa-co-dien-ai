@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Video con trỏ bay trên mô hình</title>
+<link rel="stylesheet" href="video.css">
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+  <div class="ruler top" id="rt"></div><div class="ruler left" id="rl"></div><div class="ruler corner" id="rc"></div>
+  <img class="logo0" id="logo0" src="assets/01_DSCons_BieuTrung_DuongBan_KhongNen.png" alt="DSCons" hidden>
+  <div class="chip" id="chip"><small id="chipN"></small><strong id="chipT"></strong></div>
+  <div id="shade"></div>
+  <div class="end" id="end">
+    <img src="assets/07_DSCons_XepNgang_DuongBan_KhongNen.png" alt="DSCons" hidden>
+    <h1 id="endTitle"></h1>
+    <p id="endSub"></p>
+    <span id="cta"></span>
+  </div>
+  <div id="ov"></div>
+</div>
+<!-- the stage is 1920x1080 CSS pixels; a bigger render size (3840x2160) scales it, so text and canvases stay sharp -->
+<script>window.K = innerWidth / 1920; Object.assign(document.getElementById("stage").style, { transformOrigin: "0 0", transform: "scale(" + window.K + ")" }); document.documentElement.style.overflow = "hidden";</script>
+<script type="module" src="video.js"></script>
+</body>
+</html>

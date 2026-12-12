@@ -1,0 +1,184 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>DSCons · Xem thử</title>
+<style>*{margin:0}body{background:#172736;display:grid;place-items:center;height:100vh}canvas{max-width:100vw;max-height:100vh;display:block}</style>
+<canvas id="film" aria-label="Bản xem thử, bấm để dừng hoặc phát"></canvas>
+<script>
+'use strict';
+const data={"style": "gioi-thieu-thiet-bi", "title": "Quạt thông gió", "ratio": "9:16", "bpm": 96, "scenes": [{"seconds": 3.7666666666666666, "heading": "Cánh quạt", "text": "Cánh quay tạo dòng khí đi qua quạt.", "tag": "CÁNH QUẠT", "model": "fan", "start": 0.0}, {"seconds": 3.7333333333333334, "heading": "Lưới bảo vệ", "text": "Lưới che nằm phía trước cụm cánh quay.", "tag": "LƯỚI BẢO VỆ", "model": "fan", "grille": true, "start": 3.7666666666666666}], "size": [720, 1280], "duration": 7.5}, scenes=data.scenes, cv=document.getElementById('film'), c=cv.getContext('2d');
+const [w,h]=data.size, tall=h>w, W=tall?720:1280,H=tall?1280:720;
+cv.width=w;cv.height=h;
+window.DURATION=data.duration;window.SIZE=w+'x'+h;window.LAYOUT=[];
+const blue='rgb(0,80,130)',sky='rgb(100,200,220)',ice='rgb(235,245,250)',navy='#092d49',white='#fff',ink='#19384c';
+const tau=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-clamp(x))**3;
+function box(x,y,a,b,r,color){c.beginPath();c.roundRect(x,y,a,b,r);c.fillStyle=color;c.fill()}
+function circle(x,y,r,col){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()}
+function stroke(p,col,l=3){c.strokeStyle=col;c.lineWidth=l;c.lineCap='round';c.lineJoin='round';c.stroke(p)}
+function line(x,y,a,b,col,l=3){const p=new Path2D();p.moveTo(x,y);p.lineTo(a,b);stroke(p,col,l)}
+function draw(txt,x,y,size,col=ink,bold=700,align='left',width=0,rows=1){
+ let lines;
+ do{
+ c.font=bold+' '+size+'px Arial';lines=[''];
+ for(const word of txt.split(/\s+/)){
+ const prev=lines.at(-1),next=prev?prev+' '+word:word;
+ if(prev&&width&&c.measureText(next).width>width)lines.push(word);else lines[lines.length-1]=next
+ }
+ if(lines.length<=rows&&(!width||lines.every(s=>c.measureText(s).width<=width)))break;
+ size--;
+ }while(size>13);
+ if(size<=13)window.LAYOUT.push(txt);
+ c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';
+ lines.forEach((s,i)=>c.fillText(s,x,y+(i-(lines.length-1)/2)*size*1.18))
+}
+function center(t,x,y,sz,col,width,rows=1){draw(t,x,y,sz,col,700,'center',width,rows)}
+function local(x,y,z,fn){c.save();c.translate(x,y);c.scale(z,z);fn();c.restore()}
+function fan(t,grille){
+ local(330,180,1,()=>{
+ box(-172,-172,344,344,38,navy);box(-163,-163,326,326,30,blue);
+ for(const x of [-143,143])for(const y of [-143,143]){circle(x,y,7,ice);line(x-3,y,x+3,y,navy,2)}
+ circle(0,0,155,sky);circle(0,0,148,navy);
+ c.save();c.rotate(t*2.6);
+ const g=c.createLinearGradient(0,-135,38,-8);g.addColorStop(0,white);g.addColorStop(1,sky);
+ for(let k=0;k<7;k++){c.rotate(tau/7);c.fillStyle=g;c.fill(new Path2D('M-10 -17 Q-96 -107 -19 -139 Q25 -145 46 -117 Q12 -96 12 -20 Z'))}
+ c.restore();circle(0,0,39,blue);circle(0,0,28,ice);circle(0,0,10,sky);
+ if(grille){for(let r=48;r<152;r+=17){const p=new Path2D();p.arc(0,0,r,0,tau);stroke(p,'#aebfc8',4)}
+ for(let i=0;i<6;i++){c.rotate(tau/6);line(0,37,0,148,'#aebfc8',4)}}
+ })
+}
+function mechanism(s,t){
+ if(s.model==='fan')return fan(t,s.grille);
+ if(s.model==='valve'){
+ box(32,114,595,138,12,blue);box(32,128,595,110,6,ice);
+ for(const x of [99,539])box(x,89,19,189,4,navy);
+ const open=ease(t/.9);
+ line(285,128,285+103*Math.sin(open*1.17),128+103*Math.cos(open*1.17),blue,14);circle(285,128,15,navy);
+ for(let i=0;i<9;i++){const x=47+(t*110*open+i*65)%541;if(!open&&x>260)continue;stroke(new Path2D('M'+x+' 193 l14 10 -14 10'),blue,4)}
+ return
+ }
+ const path=r=>new Path2D('M40 '+(330-r)+' H325 A'+r+' '+r+' 0 0 1 '+(325+r)+' 330');
+ c.save();c.beginPath();c.rect(40,0,618,330);c.clip();
+ stroke(path(183),navy,174);stroke(path(183),sky,164);stroke(path(183),ice,150);
+ c.restore();
+ for(const x of [38,228])box(x,46,14,202,3,blue);
+ box(408,322,200,14,3,blue);
+ if(s.vanes)for(const r of [157,209])stroke(path(r),blue,6);
+ c.setLineDash([13,29]);c.lineDashOffset=-t*99;
+ for(const r of [132,183,234])stroke(path(r),sky,6);
+ c.setLineDash([]);c.lineDashOffset=0;
+ for(let j=0;j<4;j++){
+ const d=(t*99+j*144)%570,ang=Math.max(0,d-285)/183;
+ local(ang?325+183*Math.sin(ang):40+d,330-183*Math.cos(ang),1,()=>{
+ c.rotate(ang);stroke(new Path2D('M-10 -9 L0 0 -10 9'),blue,5)})
+ }
+ if(s.labels){draw(s.labels[0],59,284,23,blue,700,'left',262);draw(s.labels[1],606,62,22,blue,700,'right',228)}
+}
+function board(s,u){
+ const segs=[];let total=0;
+ for(const path of s.paths)for(let k=1;k<path.length;k++){
+ const [x,y]=path[k-1],[a,b]=path[k],dist=Math.hypot(a-x,b-y);
+ if(dist){segs.push([x,y,a,b,dist]);total+=dist}
+ }
+ let rem=clamp(u*1.32)*total;
+ for(const [x,y,a,b,d] of segs){
+ const f=clamp(rem/d),xx=x+(a-x)*f,yy=y+(b-y)*f;line(x,y,xx,yy,blue,6);
+ if(rem<d){local(xx,yy,1,()=>{c.rotate(-.93);c.fillStyle=navy;c.fill(new Path2D('M0 0L18 -7L18 7Z'));box(18,-8,96,16,4,sky);box(92,-8,14,16,2,blue)});break}
+ rem-=d
+ }
+ if(s.labels)s.labels.forEach((v,i)=>{c.globalAlpha=ease((u-i*.38)*4);center(v,137+391*i,30,25,blue,235);c.globalAlpha=1})
+}
+function robot(s,t,u){
+ const lift=Math.sin(t*3)*7;
+ local(159,179+lift,1,()=>{
+ box(-56,46,112,95,38,blue);box(-43,51,86,74,26,white);circle(0,88,15,sky);
+ line(0,-76,0,-121,navy,7);circle(0,-121,12,sky);
+ box(-112,-79,224,134,49,blue);box(-103,-75,206,119,44,white);box(-86,-62,172,90,33,navy);
+ for(const x of [-36,36]){let a=(t%2.6>2.47)?3:29;box(x+1,-24-a/2,15,a,7,sky)}
+ stroke(new Path2D('M-12 3 Q0 '+(8+8*Math.sin(t*15))+' 12 3'),white,4);
+ line(-51,72,-89,110,navy,16);circle(-90,112,17,sky);
+ const y=100-ease(u*4)*118;line(54,76,106,65,navy,17);line(106,65,145,y,navy,15);circle(106,65,14,sky);circle(145,y,17,blue)
+ });
+ const f=ease((u-.08)*4);c.globalAlpha=f;
+ box(338,83+25*(1-f),310,192,20,navy);center(s.answer,493,180,34,white,267,3);c.globalAlpha=1
+}
+function chart(s,u){
+ const n=s.nodes.length;
+ s.nodes.forEach((word,i)=>{
+ const x=10+i*648/n,y=120+((i%2)*80),ww=648/n-34,f=ease((u*.01+u*1.3-i/n)*n);
+ if(i){const p=new Path2D();p.moveTo(x-34,280-y+40);p.lineTo(x-17,280-y+40);p.lineTo(x-17,y+40);p.lineTo(x,y+40);stroke(p,sky,5);stroke(new Path2D('M'+(x-9)+' '+(y+33)+' l8 7 -8 7'),blue,3)}
+ c.globalAlpha=.18+.82*f;box(x,y,ww,80,13,blue);center(word,x+ww/2,y+40,25,white,ww-16,2);
+ center(String(i+1).padStart(2,'0'),x+ww/2,y-28,21,blue,ww);c.globalAlpha=1
+ })
+}
+function art(s,t,u,style){
+ switch(style){
+ case 'co-che-may':return mechanism(s,t);
+ case 'bang-trang':return board(s,u);
+ case 'robot-giai-thich':return robot(s,t,u);
+ case 'bai-giang-so-do':return chart(s,u);
+ case 'gioi-thieu-thiet-bi':
+ if(!s.img)fan(t,s.grille);
+ else {const scale=Math.min(630/s.img.width,355/s.img.height)*(.91+.09*ease(u));local(330,180,scale,()=>c.drawImage(s.img,-s.img.width/2,-s.img.height/2))}
+ if(s.tag){box(192,319,276,41,8,navy);center(s.tag,330,340,19,white,250)}return;
+ case 'so-sanh':
+ s.labels.forEach((a,i)=>{const x=i*338+5, f=ease((u-i*.19)*4),y=53+(1-f)*42;c.globalAlpha=.15+.85*f;
+ box(x,y,312,248,18,i?blue:navy);center(a,x+156,y+44,25,sky,285);line(x+26,y+79,x+286,y+79,sky,2);center(s.values[i],x+156,y+160,36,white,268,3);c.globalAlpha=1});return;
+ case 'tien-do':{
+ const f=s.done/s.total;draw(s.tag||'KHỐI LƯỢNG',22,62,26,blue);draw((100*f).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%',634,93,74,blue,700,'right');
+ box(22,166,612,41,10,ice);box(22,166,612*f*ease(u*1.9),41,10,sky);
+ for(let j=1;j<10;j++)line(22+61.2*j,166,22+61.2*j,207,white,3);
+ draw(s.done+' / '+s.total+' '+s.unit,22,268,39,navy,700,'left',600);return}
+ case 'chu-theo-nhip':{
+ const words=s.heading.split(/\s+/),beat=t*(data.bpm||96)/60,k=Math.min(words.length-1,Math.floor(beat));
+ center(s.tag||data.title,330,63,24,sky,615);
+ center(words[k],330,173,116+18*(1-ease(beat%1)),white,635);
+ center(s.heading,330,286,29,ice,630,2);
+ for(let i=0;i<words.length;i++)circle(330+24*(i-(words.length-1)/2),346,6,i<=k?sky:blue)
+ }}
+}
+window.renderFrame=function(time){
+ const i=Math.max(0,scenes.findLastIndex(s=>s.start<=time)),s=scenes[i];
+ const t=Math.max(0,time-s.start),u=clamp(t/s.seconds),style=s.style||data.style;
+ const dark=style==='chu-theo-nhip',fg=dark?white:navy,accent=dark?sky:blue;
+ c.setTransform(w/W,0,0,h/H,0,0);c.globalAlpha=1;
+ box(0,0,W,H,0,dark?navy:white);
+ if(!dark){for(let x=0;x<W;x+=32)for(let y=0;y<H;y+=32)circle(x,y,1.1,'#dbeaf0')}
+ const m=tall?43:66;
+ box(m,42,35,6,3,sky);draw(data.title,m+49,46,22,accent,700,'left',W-2*m-178,2);
+ draw(String(i+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0'),W-m,46,20,accent,700,'right');
+ if(tall){
+ if(!dark)center(s.heading,W/2,209,53,fg,W-86,3);
+ local(30,434,1,()=>art(s,t,u,style));
+ center(s.text,W/2,963,33,fg,W-110,5);
+ }else if(dark){
+ local(178,82,1.4,()=>art(s,t,u,style));center(s.text,W/2,609,30,white,1110,2)
+ }else{
+ box(m,172,57,7,3,sky);
+ draw(s.heading,m,284+10*(1-ease(t*4)),52,fg,700,'left',440,3);
+ draw(s.text,m,484,28,ink,400,'left',441,5);
+ local(548,165,1,()=>art(s,t,u,style))
+ }
+ const y=H-(tall?132:70);
+ line(m,y,W-m,y,dark?blue:'#dbeaf0',3);line(m,y,m+(W-m*2)*clamp(time/data.duration),y,sky,4);
+ draw('DSCons',m,y+31,18,accent);
+ draw('BẢN THỬ  ·  HÌNH MINH HỌA',W-m,y+31,15,accent,700,'right')
+};
+async function start(){
+ for(const s of scenes)if(s.image){s.img=new Image();s.img.src=s.image;await s.img.decode()}
+ await document.fonts.ready;
+ for(const s of scenes)for(const p of [.1,.5,.99])renderFrame(s.start+s.seconds*p);
+ if(window.LAYOUT.length)throw Error('Chữ dài, cần rút gọn: '+window.LAYOUT[0]);
+ renderFrame(0);window.READY=true;
+ if(!location.search.includes('render=1')){
+ let play=true,last=performance.now(),elapsed=0;
+ cv.onclick=()=>play=!play;
+ function tick(now){if(play){elapsed=(elapsed+(now-last)/1000)%DURATION;renderFrame(elapsed)}last=now;requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)
+ }
+}
+start().catch(e=>{
+ document.body.style.color='white';document.body.textContent=e.message;window.LAYOUT.push(e.message);
+ window.READY=false;
+ if(location.search.includes('render=1')){
+  window.renderFrame=()=>{throw e};
+  window.READY=true;
+ }
+});
+</script></html>

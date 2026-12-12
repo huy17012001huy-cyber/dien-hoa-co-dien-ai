@@ -1,0 +1,29 @@
+{
+  "style": "co-che-may",
+  "title": "Cút ống gió",
+  "ratio": "16:9",
+  "bpm": 96,
+  "scenes": [
+    {
+      "seconds": 3.75,
+      "heading": "Đổi hướng dòng khí",
+      "text": "Dòng khí đi vào từ bên trái và đổi hướng ở đoạn cong.",
+      "model": "elbow",
+      "labels": [
+        "Gió vào",
+        "Gió ra"
+      ]
+    },
+    {
+      "seconds": 3.75,
+      "heading": "Cánh hướng dòng",
+      "text": "Các cánh cong chia dòng khí thành những luồng nhỏ hơn.",
+      "model": "elbow",
+      "labels": [
+        "Cánh cong",
+        "Gió ra"
+      ],
+      "vanes": true
+    }
+  ]
+}

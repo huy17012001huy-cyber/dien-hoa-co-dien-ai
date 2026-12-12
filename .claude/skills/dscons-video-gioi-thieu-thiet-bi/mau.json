@@ -1,0 +1,23 @@
+{
+  "style": "gioi-thieu-thiet-bi",
+  "title": "Quạt thông gió",
+  "ratio": "9:16",
+  "bpm": 96,
+  "scenes": [
+    {
+      "seconds": 3.75,
+      "heading": "Cánh quạt",
+      "text": "Cánh quay tạo dòng khí đi qua quạt.",
+      "tag": "CÁNH QUẠT",
+      "model": "fan"
+    },
+    {
+      "seconds": 3.75,
+      "heading": "Lưới bảo vệ",
+      "text": "Lưới che nằm phía trước cụm cánh quay.",
+      "tag": "LƯỚI BẢO VỆ",
+      "model": "fan",
+      "grille": true
+    }
+  ]
+}

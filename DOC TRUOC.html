@@ -16,72 +16,83 @@ ol li,ul li{margin:4px 0}footer{color:#555;font-size:13px;border-top:1px solid #
 <main>
 <div class="hop"><b>Tệp này để anh chị đọc.</b> Hai tệp <code>CLAUDE.md</code> và <code>AGENTS.md</code> là cho AI, anh chị không cần mở.</div>
 <h1>Tài liệu khóa học: Diễn họa mô hình Cơ Điện bằng AI</h1>
-<p>Thư mục này là <b>thư mục dự án</b> của anh chị cho cả khóa. Khi mở công cụ AI (Claude Code, Codex hoặc Antigravity), anh chị chọn luôn thư mục này làm dự án, không cần tạo thư mục mới. Bộ 9 skill làm ảnh, video, trang xem 3D và kiểm máy đã nằm sẵn bên trong nên dùng được ngay, không phải chép skill đi đâu.</p>
+<p>Thư mục này là <b>thư mục dự án</b> của anh chị cho cả khóa. Khi mở công cụ AI (Claude Code, Codex hoặc Antigravity), anh chị chọn luôn thư mục này làm dự án, không cần tạo thư mục mới. Bộ 19 skill làm ảnh, video, trang xem 3D và kiểm máy đã nằm sẵn bên trong nên dùng được ngay, không phải chép skill đi đâu.</p>
 <p>Khóa học không kèm mô hình mẫu. Các thư mục còn trống là chỗ để anh chị bỏ mô hình và sản phẩm của mình vào trong lúc học.</p>
 
+<div class="hop"><b>Chỉ cần video ngoài Revit?</b> Anh chị bỏ qua bước cài Revit và Blender. Mở <a href="00 CAI DAT/SKILL VIDEO NGOAI REVIT/HUONG-DAN-CAI.html">trang chọn mẫu</a> rồi thử một câu nhờ AI. Để xem trước, chỉ cần Python và trình duyệt.</div>
 <h2>Nhìn nhanh cây thư mục</h2>
 <table>
 <tr><th>Thư mục, tệp</th><th>Hiểu đơn giản</th></tr>
 <tr><td><code>DOC TRUOC.html</code></td><td>Tệp này, cho anh chị đọc đầu tiên.</td></tr>
-<tr><td><code>00 CAI DAT</code></td><td>Cài <b>một lần</b> lúc đầu khóa: lời nhắc cài phần mềm, cách cài tay, add-in lấy màu cho Revit, bộ skill video ngoài Revit. Cài xong thì ít khi mở lại.</td></tr>
+<tr><td><code>00 CAI DAT</code></td><td>Cài <b>một lần</b> lúc đầu khóa: lời nhắc cài phần mềm, cách cài tay, add-in lấy màu cho Revit, hướng dẫn video ngoài Revit. Cài xong thì ít khi mở lại.</td></tr>
 <tr><td><code>01 CHUAN BI</code></td><td>Chỗ anh chị <b>bỏ đồ vào</b>: <code>MO HINH</code> để mô hình Revit và tệp xuất, <code>DU LIEU</code> để dữ liệu màu, filter xuất từ Revit.</td></tr>
 <tr><td><code>02 SAN PHAM</code></td><td>Chỗ <b>sản phẩm làm ra</b>: <code>ANH</code>, <code>VIDEO</code> (gồm <code>TU REVIT</code>, <code>NGOAI REVIT</code>, <code>GIONG VA NHAC</code>), <code>TRANG 3D</code>.</td></tr>
 <tr><td><code>CLAUDE.md</code>, <code>AGENTS.md</code></td><td>Lời dặn cho AI (skill ở đâu, lưu vào thư mục nào). AI tự đọc, anh chị không cần mở.</td></tr>
-<tr><td><code>.claude</code>, <code>.agents</code></td><td>Thư mục ẩn chứa 9 skill. Không sửa, không xóa.</td></tr>
+<tr><td><code>.claude</code>, <code>.agents</code></td><td>Thư mục ẩn chứa 19 skill. Không sửa, không xóa.</td></tr>
 </table>
 
 <div class="hop"><b>Máy cần có</b>
 <ul>
 <li>Windows 10 hoặc 11.</li>
-<li>Revit bản đầy đủ, từ 2019 đến 2027. Revit LT không chạy được add-in.</li>
+<li>Riêng các bài dùng mô hình cần Revit bản đầy đủ, từ 2019 đến 2027. Revit LT không chạy được add-in.</li>
 <li>Một AI làm việc được trên máy: Claude Code, Codex hoặc Antigravity.</li>
-<li>Card đồ họa đủ chạy Blender. Ba mức máy xem ở bài 2.1; máy mình làm được gì thì đo ở bài 3.7 (nói với AI "kiểm máy giúp tôi").</li>
+<li>Biết giao việc cho AI, cung cấp dữ liệu và kiểm lại câu trả lời. Máy yếu có thể bắt đầu với ảnh hoặc video đơn giản.</li>
 <li>Khoảng 3 GB đĩa trống cho phần mềm và giọng đọc tiếng Việt, có mạng ở lần cài đầu.</li>
 </ul></div>
 
 <h2>Bắt đầu theo thứ tự này</h2>
 <ol>
-<li><b>Lấy thư mục về máy</b> vào chỗ dễ tìm: giải nén cả thư mục, hoặc tải bằng Git (<code>git clone</code>, xem <code>README.md</code>). Giữ nguyên tên thư mục và các thư mục trống; đừng đổi tên, đừng di chuyển thư mục <code>.claude</code>, <code>.agents</code> và <code>00 CAI DAT</code>.</li>
+<li><b>Giải nén trọn bộ</b> vào chỗ dễ tìm. Giữ nguyên các thư mục ẩn và thư mục trống.</li>
 <li><b>Mở thư mục này bằng AI.</b>
 <ul>
 <li>Claude Code: mở cửa sổ lệnh ngay trong thư mục này rồi gõ <code>claude</code>, hoặc chọn thư mục này trong ứng dụng. Lần đầu Claude Code hỏi có tin thư mục này không, anh chị chọn đồng ý.</li>
 <li>Codex: mở Codex trong thư mục này.</li>
 <li>Antigravity: chọn mở thư mục (Open Folder) và chọn thư mục này.</li>
 </ul></li>
-<li><b>Cài phần mềm miễn phí.</b> Mở <code>00 CAI DAT\LOI NHAC CAI PHAN MEM.txt</code>, chép cả đoạn vào ô chat của AI. AI cài Blender, Node.js, FFmpeg, Python và Git, cài add-in lấy filter (<code>00 CAI DAT\ADDIN LAY MAU\cai-dat.bat</code>), kiểm máy cho bộ skill, rồi báo lại kết quả. Mục nào nặng, AI hỏi anh chị trước khi cài. Giọng đọc thì AI không tải, chỉ xem máy đã có chưa (xem bước giọng đọc bên dưới).</li>
+<li><b>Chọn hướng học.</b> Nhờ AI xem bộ xử lý, RAM, card đồ họa và dung lượng trống để gợi ý nên làm sản phẩm nào trước.</li>
+<li><b>Cài phần còn thiếu.</b> Chép đoạn trong <a href="00 CAI DAT/LOI NHAC CAI PHAN MEM.txt">lời nhắc cài đặt</a> cho AI. Skill <code>dscons-cai-dat</code> hỏi trước khi cài từng mục. Chỉ cần Whisper khi anh chị muốn lấy phụ đề từ tiếng nói trong video có sẵn.</li>
 <li><b>Nếu AI không cài được</b> (ví dụ Codex chạy lệnh trong hộp cát không có mạng): làm theo <code>00 CAI DAT\HUONG DAN CAI TAY.txt</code>, chạy từng lệnh trong PowerShell.</li>
-<li><b>Mở Revit kiểm tra:</b> nút <b>Lấy filter và màu</b> nằm ở tab <b>Add-ins</b>. Cách dùng add-in xem <code>00 CAI DAT\ADDIN LAY MAU\huong-dan.html</code>.</li>
-<li><b>Kiểm máy (bài 3.7).</b> Nói với AI "kiểm máy giúp tôi". AI dùng skill <code>dscons-kiem-may</code>: xem card đồ họa, RAM, ổ đĩa, phần mềm đã có chưa, dựng thử vài khung để đo, rồi cho biết máy hợp video nhanh, video Blender, ảnh poster hay trang 3D, một phút phim ước bao lâu. Bảng ước tính lưu ở <code>02 SAN PHAM\bang-uoc-tinh-may.md</code>. Skill này không cài gì.</li>
-<li><b>Giọng đọc tiếng Việt VieNeu (phần 8).</b> Anh chị cài theo hướng dẫn trên trang GitHub của VieNeu, người dạy hướng dẫn trong video: <code>https://github.com/pnnbao97/VieNeu-TTS</code>. Tài liệu khóa không kèm gói giọng và AI không tự tải. Chưa có giọng thì các bước khác vẫn làm được, chỉ chưa có lời đọc.</li>
-<li><b>Bộ 5 skill video ngoài Revit của DSCons (phần 12).</b> Có sẵn trong <code>00 CAI DAT\SKILL VIDEO NGOAI REVIT</code>. Bộ skill chạy nhờ công cụ làm video đi kèm; công cụ này có thể phải trả phí, anh chị tự mua. Cách cài công cụ và 5 skill: mở <code>00 CAI DAT\SKILL VIDEO NGOAI REVIT\HUONG-DAN-CAI.html</code>. Chưa làm video ngoài Revit thì bỏ qua bước này.</li>
+<li><b>Nếu dùng Revit, mở để kiểm tra</b> nút <b>Lấy filter và màu</b> nằm ở tab <b>Add-ins</b>. Cách dùng add-in xem <code>00 CAI DAT\ADDIN LAY MAU\huong-dan.html</code>.</li>
+<li><b>Đo khi có mô hình thật.</b> Sau khi xuất mô hình và ghép màu, anh chị chọn đúng tệp <code>model-color.glb</code> rồi nhờ AI đo thời gian dựng. Bảng kết quả nằm trong <code>02 SAN PHAM</code>.</li>
+<li><b>Giọng đọc tiếng Việt VieNeu (tùy chọn).</b> Anh chị cài theo hướng dẫn trên trang GitHub của VieNeu, người dạy hướng dẫn trong video: <code>https://github.com/pnnbao97/VieNeu-TTS</code>. Tài liệu khóa không kèm gói giọng và AI không tự tải. Chưa có giọng thì các bước khác vẫn làm được, chỉ chưa có lời đọc.</li>
+<li><b>Video ngoài Revit.</b> Mở <a href="00 CAI DAT/SKILL VIDEO NGOAI REVIT/HUONG-DAN-CAI.html">tám kiểu video và câu nhờ AI</a>. Anh chị có thể xem thử ngay mà không cần cài Revit hoặc giọng đọc.</li>
 </ol>
 
 <h2>Thư mục nào để gì</h2>
 <table>
-<tr><th>Thư mục</th><th>Để gì</th><th>Dùng ở</th></tr>
-<tr><td><code>00 CAI DAT</code></td><td>Lời nhắc cài phần mềm, cách cài tay, bộ cài add-in (<code>ADDIN LAY MAU</code>), bộ 5 skill video ngoài Revit (<code>SKILL VIDEO NGOAI REVIT</code>). Không sửa tệp trong này.</td><td>Phần 2, phần 12</td></tr>
-<tr><td><code>01 CHUAN BI\MO HINH</code></td><td>Tệp Revit và tệp FBX anh chị xuất từ mô hình của mình</td><td>Phần 3 trở đi</td></tr>
-<tr><td><code>01 CHUAN BI\DU LIEU</code></td><td>Dữ liệu màu, filter: thư mục <code>revit-readback</code> do add-in xuất khi bấm <b>Lấy filter và màu</b></td><td>Phần 3 trở đi</td></tr>
-<tr><td><code>02 SAN PHAM\ANH</code></td><td>Ảnh, poster làm từ mô hình</td><td>Phần 4</td></tr>
-<tr><td><code>02 SAN PHAM\VIDEO\TU REVIT</code></td><td>Dự án video three.js, Blender, kết hợp (mỗi phim một thư mục con) và phim xuất ra</td><td>Phần 5 đến 7, 11</td></tr>
-<tr><td><code>02 SAN PHAM\VIDEO\GIONG VA NHAC</code></td><td>Giọng đọc, nhạc nền, tiếng động anh chị tự có</td><td>Phần 8</td></tr>
-<tr><td><code>02 SAN PHAM\TRANG 3D</code></td><td>Trang xem mô hình 3D trên web và điện thoại</td><td>Phần 9, 10</td></tr>
-<tr><td><code>02 SAN PHAM\VIDEO\NGOAI REVIT</code></td><td>Video làm bằng bộ 5 skill video ngoài Revit</td><td>Phần 12</td></tr>
-<tr><td><code>02 SAN PHAM</code></td><td>Bộ trình diễn gửi chủ đầu tư: gom ảnh, video, trang 3D đã làm ở các thư mục trên, không cần thư mục riêng. Bảng ước tính của máy cũng nằm ở đây.</td><td>Phần 3, phần 13</td></tr>
+<tr><th>Thư mục</th><th>Để gì</th></tr>
+<tr><td><code>00 CAI DAT</code></td><td>Lời nhắc cài phần mềm, cách cài tay, bộ cài add-in (<code>ADDIN LAY MAU</code>), tám skill video ngoài Revit (<code>SKILL VIDEO NGOAI REVIT</code>). Không sửa tệp trong này.</td></tr>
+<tr><td><code>01 CHUAN BI\MO HINH</code></td><td>Tệp Revit và tệp FBX anh chị xuất từ mô hình của mình</td></tr>
+<tr><td><code>01 CHUAN BI\DU LIEU</code></td><td>Dữ liệu màu, filter: thư mục <code>revit-readback</code> do add-in xuất khi bấm <b>Lấy filter và màu</b></td></tr>
+<tr><td><code>02 SAN PHAM\ANH</code></td><td>Ảnh, poster làm từ mô hình</td></tr>
+<tr><td><code>02 SAN PHAM\VIDEO\TU REVIT</code></td><td>Dự án video three.js, Blender, kết hợp (mỗi phim một thư mục con) và phim xuất ra</td></tr>
+<tr><td><code>02 SAN PHAM\VIDEO\GIONG VA NHAC</code></td><td>Giọng đọc, nhạc nền, tiếng động anh chị tự có</td></tr>
+<tr><td><code>02 SAN PHAM\TRANG 3D</code></td><td>Trang xem mô hình 3D trên web và điện thoại</td></tr>
+<tr><td><code>02 SAN PHAM\VIDEO\NGOAI REVIT</code></td><td>Video làm bằng tám skill video ngoài Revit</td></tr>
+<tr><td><code>02 SAN PHAM</code></td><td>Bộ trình diễn gửi chủ đầu tư: gom ảnh, video, trang 3D đã làm ở các thư mục trên, không cần thư mục riêng. Bảng ước tính của máy cũng nằm ở đây.</td></tr>
 </table>
 
-<h2>Bộ 9 skill dùng ở phần nào</h2>
+<h2>19 skill giúp anh chị làm gì</h2>
 <table>
-<tr><th>Skill</th><th>Làm gì</th><th>Phần</th></tr>
-<tr><td><code>dscons-video-mep-filter</code></td><td>Phần lõi: đọc màu từ tệp add-in xuất, dựng cảnh, làm 4 kiểu phim ngắn</td><td>3, 4</td></tr>
-<tr><td><code>dscons-kiem-may</code></td><td>Kiểm máy: cấu hình, phần mềm đã có chưa, dựng thử đo giờ, bảng ước tính</td><td>3 (bài 3.7)</td></tr>
-<tr><td><code>dscons-anh-tinh</code></td><td>Ảnh tĩnh, ảnh poster bằng Blender: góc nhìn, ánh sáng, mặt cắt, nhiều góc một lần. Mặc định ảnh không có logo; muốn thêm logo thì nói với AI</td><td>4</td></tr>
-<tr><td><code>dscons-video-mep-threejs</code></td><td>Phim trình diễn nhanh có nắng, có bóng</td><td>5</td></tr>
-<tr><td><code>dscons-video-mep-blender</code></td><td>Khung nền Blender, chạy qua đêm được</td><td>6</td></tr>
-<tr><td><code>dscons-video-mep-ket-hop</code></td><td>Nền Blender, three.js vẽ nét và nhãn lên trên</td><td>7</td></tr>
-<tr><td><code>edit-video</code></td><td>Kiểm phần mềm cho bộ skill, giọng đọc, nhạc, phụ đề, kiểm tra video trước khi gửi</td><td>8</td></tr>
-<tr><td><code>kho-am-thanh</code></td><td>Luật chọn tiếng động. Bản này chưa kèm tệp âm thanh: phim vẫn làm được, chỉ không có tiếng động, hoặc anh chị tự thêm tiếng có giấy phép</td><td>8</td></tr>
-<tr><td><code>dscons-trang-xem-3d</code></td><td>Trang xem mô hình 3D trên máy tính và điện thoại: bật tắt hệ, cắt tầng, chạm xem thông số</td><td>9, 10</td></tr>
+<tr><th>Skill</th><th>Làm gì</th></tr>
+<tr><td><code>dscons-video-mep-filter</code></td><td>Phần lõi: đọc màu từ tệp add-in xuất, dựng cảnh, làm 4 kiểu phim ngắn</td></tr>
+<tr><td><code>dscons-kiem-may</code></td><td>Kiểm máy: cấu hình, phần mềm đã có chưa, dựng thử đo giờ, bảng ước tính</td></tr><tr><td><code>dscons-cai-dat</code></td><td>Cài phần mềm còn thiếu và add-in Lấy Màu khi được đồng ý. Hỗ trợ Whisper khi cần lấy phụ đề từ bản ghi.</td></tr>
+<tr><td><code>dscons-anh-tinh</code></td><td>Ảnh tĩnh, ảnh poster bằng Blender: góc nhìn, ánh sáng, mặt cắt, nhiều góc một lần. Mặc định ảnh không có logo; muốn thêm logo thì nói với AI</td></tr>
+<tr><td><code>dscons-video-con-tro-mo-hinh</code></td><td>Video bầy con trỏ từ FBX và dữ liệu màu của add-in. Mặc định không đóng logo</td></tr>
+<tr><td><code>dscons-video-mep-threejs</code></td><td>Phim trình diễn nhanh có nắng, có bóng</td></tr>
+<tr><td><code>dscons-video-mep-blender</code></td><td>Khung nền Blender, chạy qua đêm được</td></tr>
+<tr><td><code>dscons-video-mep-ket-hop</code></td><td>Nền Blender, three.js vẽ nét và nhãn lên trên</td></tr>
+<tr><td><code>edit-video</code></td><td>Kiểm phần mềm cho bộ skill, giọng đọc, nhạc, phụ đề, kiểm tra video trước khi gửi</td></tr>
+<tr><td><code>kho-am-thanh</code></td><td>Luật chọn tiếng động. Bản này chưa kèm tệp âm thanh: phim vẫn làm được, chỉ không có tiếng động, hoặc anh chị tự thêm tiếng có giấy phép</td></tr>
+<tr><td><code>dscons-video-co-che-may</code></td><td>Giải thích chuyển động, luồng khí hoặc dòng nước qua thiết bị</td></tr>
+<tr><td><code>dscons-video-bang-trang</code></td><td>Vẽ từng nét theo lời giảng và làm nổi bật từng bộ phận</td></tr>
+<tr><td><code>dscons-video-robot-giai-thich</code></td><td>Dùng robot Gió dẫn chuyện, đặt câu hỏi và chỉ vào nội dung</td></tr>
+<tr><td><code>dscons-video-bai-giang-so-do</code></td><td>Giảng nguyên lý bằng các khối và đường nối hiện lần lượt</td></tr>
+<tr><td><code>dscons-video-gioi-thieu-thiet-bi</code></td><td>Làm video dọc từ ảnh thiết bị hoặc hình minh họa quạt</td></tr>
+<tr><td><code>dscons-video-so-sanh</code></td><td>Đặt hai phương án cạnh nhau theo từng tiêu chí</td></tr>
+<tr><td><code>dscons-video-tien-do</code></td><td>Biến khối lượng đã làm và kế hoạch thành biểu đồ tiến độ</td></tr>
+<tr><td><code>dscons-video-chu-theo-nhip</code></td><td>Làm video ngắn nhấn từng từ theo nhịp nhạc</td></tr>
+<tr><td><code>dscons-trang-xem-3d</code></td><td>Trang xem mô hình 3D trên máy tính và điện thoại: bật tắt hệ, cắt tầng, chạm xem thông số</td></tr>
 </table>
 <p>Muốn làm video, anh chị chỉ cần nói với AI, ví dụ: "Tạo dự án video trong 02 SAN PHAM\VIDEO\TU REVIT từ mô hình trong 01 CHUAN BI\MO HINH, làm phim dựng hình 16:9 và 9:16". Muốn ảnh hay trang 3D cũng nói điều mình muốn (góc nhìn, ánh sáng, nút bấm), AI tự chọn đúng skill.</p>
 

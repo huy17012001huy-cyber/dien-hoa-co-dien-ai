@@ -1,0 +1,32 @@
+html, body { margin: 0; padding: 0; background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
+#stage canvas.gl { position: absolute; inset: 0; z-index: 0; width: 1920px; height: 1080px; }
+#stage canvas.glow { z-index: 2; }
+#ov { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+.cur { position: absolute; left: 0; top: 0; will-change: transform; z-index: 20; }
+.cur .icon { display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+.cur span { position: absolute; left: 24px; top: 26px; color: #fff; font: 700 17px/1 Arial, sans-serif; padding: 6px 9px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+.cur[data-kind="cross"] span, .cur[data-kind="ibeam"] span { left: 14px; top: 14px; }
+.cur.mini .icon svg { width: 24px; height: 27px; }
+
+#grid { position: absolute; inset: 0; z-index: 1; background-image: radial-gradient(rgba(0, 80, 130, .22) 1.2px, transparent 1.3px); background-size: 32px 32px; }
+.ruler { position: absolute; z-index: 6; background: #FFFFFF; overflow: hidden; }
+.ruler.top { left: 30px; right: 0; top: 0; height: 30px; border-bottom: 1px solid #C8D6E0;
+  background-image: repeating-linear-gradient(90deg, #A9BCCB 0 1px, transparent 1px 16px), repeating-linear-gradient(90deg, #6F8CA2 0 1px, transparent 1px 160px);
+  background-size: 100% 7px, 100% 14px; background-repeat: no-repeat; background-position: bottom, bottom; }
+.ruler.left { left: 0; top: 30px; bottom: 0; width: 30px; border-right: 1px solid #C8D6E0;
+  background-image: repeating-linear-gradient(180deg, #A9BCCB 0 1px, transparent 1px 16px), repeating-linear-gradient(180deg, #6F8CA2 0 1px, transparent 1px 160px);
+  background-size: 7px 100%, 14px 100%; background-repeat: no-repeat; background-position: right, right; }
+.ruler.corner { left: 0; top: 0; width: 30px; height: 30px; }
+.logo0 { position: absolute; left: 960px; top: 540px; width: 150px; margin: -75px 0 0 -75px; z-index: 8; }
+.rip { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 5px solid; box-sizing: border-box; box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); }
+.sel { position: absolute; left: 0; top: 0; border: 2px dashed #005082; background: rgba(100, 200, 220, .12); box-sizing: border-box; }
+.chip { position: absolute; left: 64px; top: 56px; z-index: 6; background: #fff; border-left: 8px solid #64C8DC; padding: 18px 26px 18px 22px; box-shadow: 0 6px 24px rgba(0, 80, 130, .14); border-radius: 4px; }
+.chip small { display: block; font: 700 18px/1 Arial; color: #5b6b78; letter-spacing: .06em; margin-bottom: 10px; }
+.chip strong { display: block; font: 700 40px/1.1 Arial; color: #005082; white-space: nowrap; }
+#shade { position: absolute; inset: 0; z-index: 7; background: rgba(234, 242, 247, .9); }
+.end { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 9; text-align: center; width: 1200px; }
+.end img { height: 92px; margin-bottom: 34px; }
+.end h1 { margin: 0 0 12px; font: 700 58px/1.15 Arial; color: #005082; }
+.end p { margin: 0 0 36px; font: 400 30px/1.3 Arial; color: #22313B; }
+#cta { display: inline-block; background: #005082; color: #fff; font: 700 30px/1 Arial; padding: 22px 50px; border-radius: 8px; }

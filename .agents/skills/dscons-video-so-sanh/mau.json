@@ -1,0 +1,34 @@
+{
+  "style": "so-sanh",
+  "title": "Hai cách bố trí ống",
+  "ratio": "16:9",
+  "bpm": 96,
+  "scenes": [
+    {
+      "seconds": 3.75,
+      "heading": "Vị trí đường ống",
+      "text": "Cả hai phương án cùng phục vụ một hành lang.",
+      "labels": [
+        "Phương án A",
+        "Phương án B"
+      ],
+      "values": [
+        "Đi giữa trần",
+        "Đi sát vách"
+      ]
+    },
+    {
+      "seconds": 3.75,
+      "heading": "Việc cần kiểm tra",
+      "text": "Hãy đối chiếu cả hai cách đi ống với mặt cắt thực tế.",
+      "labels": [
+        "Phương án A",
+        "Phương án B"
+      ],
+      "values": [
+        "Khoảng trống dưới dầm",
+        "Lối mở cửa thăm"
+      ]
+    }
+  ]
+}
